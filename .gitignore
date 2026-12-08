@@ -30,3 +30,7 @@ latex_tools/
 *.png
 *.pdf
 *.jpg
+
+# the only figures in the repository: the gradient schematics shown in README.md
+!gradient_schematic/schematic_?.png
+gradient_schematic/old_version/
