@@ -7,35 +7,35 @@ This repository contains the code, the run settings and the basic results of the
 
 ## Basic principle
 
-**Truncated Born series.** The wave equation in the background model $\mathbf{m}_0$ is
-$\mathbf{L}_0\mathbf{U}_0=\mathbf{F}$, with Green's function $\mathbf{G}_0$. A model perturbation $\delta\mathbf{m}$
-changes the wave operator by $\delta\mathbf{L}=\sum_i \delta m_i\,\mathbf{L}_{m_i}$, which is linear in
-$\delta\mathbf{m}$. The total wavefield satisfies the Lippmann-Schwinger equation
-$\mathbf{U}=\mathbf{U}_0+\mathbf{G}_0[\delta\mathbf{L}\,\mathbf{U}]$, and its Born (Neumann) series is
+**Truncated Born series.** The wave equation in the background model $`\mathbf{m}_0`$ is
+$`\mathbf{L}_0\mathbf{U}_0=\mathbf{F}`$, with Green's function $`\mathbf{G}_0`$. A model perturbation $`\delta\mathbf{m}`$
+changes the wave operator by $`\delta\mathbf{L}=\sum_i \delta m_i\,\mathbf{L}_{m_i}`$, which is linear in
+$`\delta\mathbf{m}`$. The total wavefield satisfies the Lippmann-Schwinger equation
+$`\mathbf{U}=\mathbf{U}_0+\mathbf{G}_0[\delta\mathbf{L}\,\mathbf{U}]`$, and its Born (Neumann) series is
 
 $$
 \mathbf{U}=\sum_{n=0}^{\infty}\mathbf{U}_n ,\qquad
 \mathbf{U}_n=\mathbf{G}_0\big[\delta\mathbf{L}\,\mathbf{U}_{n-1}\big]=(\mathbf{G}_0\delta\mathbf{L})^n\mathbf{U}_0 ,
 $$
 
-where $\mathbf{U}_n$ is the wavefield scattered exactly $n$ times. Truncating the series at order $N$ gives the
+where $`\mathbf{U}_n`$ is the wavefield scattered exactly $`n`$ times. Truncating the series at order $`N`$ gives the
 forward operator of the inversion
 
 $$
 \mathbf{d}_{pre}^{(N)}(\delta\mathbf{m})=\mathbf{S}\sum_{n=1}^{N}\mathbf{U}_n ,
 $$
 
-with $\mathbf{S}$ the sampling at the receivers. For $N=1$ this is the conventional linearized (single-scattering)
-Born inversion; for $N\ge 2$ the predicted data also contain the multiply scattered waves. Each order costs one more
-wave-equation solve, because $\mathbf{U}_n$ is computed from $\mathbf{U}_{n-1}$ with the background solver.
+with $`\mathbf{S}`$ the sampling at the receivers. For $`N=1`$ this is the conventional linearized (single-scattering)
+Born inversion; for $`N\ge 2`$ the predicted data also contain the multiply scattered waves. Each order costs one more
+wave-equation solve, because $`\mathbf{U}_n`$ is computed from $`\mathbf{U}_{n-1}`$ with the background solver.
 
 **Objective and gradient.** The objective function is
-$E^{(N)}=\tfrac12\Vert\mathbf{d}_{pre}^{(N)}-\mathbf{d}_{obs}\Vert^2$. The adjoint wavefield $\mathbf{V}_0$ is the
-back-propagated data residual, $\mathbf{L}_0^{\dagger}\mathbf{V}_0=\mathbf{S}^{\dagger}\mathbf{d}_{res}$, and the
+$`E^{(N)}=\tfrac12\Vert\mathbf{d}_{pre}^{(N)}-\mathbf{d}_{obs}\Vert^2`$. The adjoint wavefield $`\mathbf{V}_0`$ is the
+back-propagated data residual, $`\mathbf{L}_0^{\dagger}\mathbf{V}_0=\mathbf{S}^{\dagger}\mathbf{d}_{res}`$, and the
 scattered adjoint wavefields follow the same recursion,
-$\mathbf{V}_q=\mathbf{G}_0^{\dagger}\delta\mathbf{L}^{\dagger}\mathbf{V}_{q-1}$. The gradient is the sum of the
-cross-correlations of every forward field $\mathbf{U}_p$ with every adjoint field $\mathbf{V}_q$ with
-$p+q\le N-1$
+$`\mathbf{V}_q=\mathbf{G}_0^{\dagger}\delta\mathbf{L}^{\dagger}\mathbf{V}_{q-1}`$. The gradient is the sum of the
+cross-correlations of every forward field $`\mathbf{U}_p`$ with every adjoint field $`\mathbf{V}_q`$ with
+$`p+q\le N-1`$
 
 $$
 \frac{\partial E^{(N)}}{\partial\,\delta m_i}(\mathbf{x}')=
@@ -45,24 +45,24 @@ $$
 $$
 
 In the time domain, the frequency integral is the zero-lag cross-correlation of the time-domain fields. The
-third-order inversion ($N=3$) has six gradient terms:
+third-order inversion ($`N=3`$) has six gradient terms:
 
-| (a) $\mathbf{U}_0\,\mathbf{V}_0$ | (b) $\mathbf{U}_1\,\mathbf{V}_0$ | (c) $\mathbf{U}_0\,\mathbf{V}_1$ |
+| (a) $`\mathbf{U}_0\,\mathbf{V}_0`$ | (b) $`\mathbf{U}_1\,\mathbf{V}_0`$ | (c) $`\mathbf{U}_0\,\mathbf{V}_1`$ |
 |:---:|:---:|:---:|
 | <img src="gradient_schematic/schematic_a.png" width="260"> | <img src="gradient_schematic/schematic_b.png" width="260"> | <img src="gradient_schematic/schematic_c.png" width="260"> |
-| **(d) $\mathbf{U}_2\,\mathbf{V}_0$** | **(e) $\mathbf{U}_1\,\mathbf{V}_1$** | **(f) $\mathbf{U}_0\,\mathbf{V}_2$** |
+| **(d) $`\mathbf{U}_2\,\mathbf{V}_0`$** | **(e) $`\mathbf{U}_1\,\mathbf{V}_1`$** | **(f) $`\mathbf{U}_0\,\mathbf{V}_2`$** |
 | <img src="gradient_schematic/schematic_d.png" width="260"> | <img src="gradient_schematic/schematic_e.png" width="260"> | <img src="gradient_schematic/schematic_f.png" width="260"> |
 
-Dashed arrows are forward wavefields $\mathbf{U}_p$ from the source $\mathbf{x}_s$, solid arrows are adjoint
-wavefields $\mathbf{V}_q$ from the receiver $\mathbf{x}_r$, and the dark body marks the gradient point
-$\mathbf{x}'$. (a) is the gradient of linearized inversion. (b) and (c) are added by the second-order inversion: the
+Dashed arrows are forward wavefields $`\mathbf{U}_p`$ from the source $`\mathbf{x}_s`$, solid arrows are adjoint
+wavefields $`\mathbf{V}_q`$ from the receiver $`\mathbf{x}_r`$, and the dark body marks the gradient point
+$`\mathbf{x}'`$. (a) is the gradient of linearized inversion. (b) and (c) are added by the second-order inversion: the
 wave is scattered once by another anomaly on the source side (b) or on the receiver side (c) before the correlation.
 (d)-(f) are added by the third-order inversion, with two scattering events before the correlation: both on the source
 side (d), one on each side (e), or both on the receiver side (f). These terms let the inversion use the energy
 of multiply scattered waves, which linearized inversion treats as noise.
 
-**Inversion.** The unknowns are the relative perturbations $r_p=\delta v_p/v_{p0}$, $r_s=\delta v_s/v_{s0}$ and
-$r_\rho=\delta\rho/\rho_0$ of the 2-D isotropic elastic medium. The objective is minimized with L-BFGS (memory 40)
+**Inversion.** The unknowns are the relative perturbations $`r_p=\delta v_p/v_{p0}`$, $`r_s=\delta v_s/v_{s0}`$ and
+$`r_\rho=\delta\rho/\rho_0`$ of the 2-D isotropic elastic medium. The objective is minimized with L-BFGS (memory 40)
 and a weak Wolfe line search, without forming the Jacobian or the Hessian; the starting model is the first
 linearized iteration.
 
