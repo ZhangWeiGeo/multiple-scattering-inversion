@@ -1,0 +1,38 @@
+\documentclass[tikz,border=2pt]{standalone}
+
+\usepackage{tikz}
+
+\begin{document}
+
+\begin{tikzpicture}[
+    >=stealth,
+    scale=1.0,
+    line width=0.9pt,
+    surf/.style={draw=black, line width=1.1pt},
+    body/.style={fill=gray!35, draw=black!70},
+    ray1/.style={draw=black, dashed, ->, line width=0.9pt},
+    ray2/.style={draw=black, ->, line width=0.9pt},
+    scat/.style={draw=black, ->, line width=1.0pt},
+    lab/.style={font=\small\bfseries, text=black},
+    raylab/.style={font=\small, fill=white, inner sep=1pt}
+]
+
+\draw[surf] (0,4) -- (6,4);
+
+\node[lab, above] at (0.7,4) {$\mathbf{x}_s$};
+\node[lab, above] at (5.3,4) {$\mathbf{x}_r$};
+
+\filldraw[body] (1.5,2.0) ellipse (0.72 and 0.58);
+\filldraw[body] (4.5,2.0) ellipse (0.72 and 0.58);
+
+\draw[ray1] (0.7,4) -- (1.5,2.58);
+\draw[ray2] (5.3,4) -- (4.5,2.58);
+\draw[scat] (3.82,2.0) -- (2.18,2.0);
+
+\node[raylab] at (0.8,3.15) {$\mathbf{U}_0$};
+\node[raylab] at (5.25,3.15) {$\mathbf{V}_0$};
+\node[raylab] at (3.00,2.3) {$\mathbf{V}_1$};
+
+\end{tikzpicture}
+
+\end{document}

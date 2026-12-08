@@ -1,0 +1,15 @@
+10_dot_test_born_series  2026-11-19 18:15:30
+output: ./t_lsm/10-dot-born-series/10_dot_test_born_series
+model 40x50 dx=10.0 m, PML 20, RING=7; FD 12 (l1b); dt=0.7464 ms lt=500; Ricker 25.0 Hz; source (10,25) txx+tzz; 34 receivers ux,uz at z=10
+nyquist_ns=1  order N=1  terms=1  <Jx,y>=+1.454842949e-03  <x,J^T y>=+1.454844385e-03  eps=9.872e-07  (lambda +1.368e-03, mu -1.141e-03, rho +1.228e-03)  2.5 s
+nyquist_ns=1  order N=2  terms=3  <Jx,y>=+1.443285272e-03  <x,J^T y>=+1.443295645e-03  eps=7.187e-06  (lambda +1.307e-03, mu -9.672e-04, rho +1.104e-03)  6.0 s
+nyquist_ns=1  order N=3  terms=6  <Jx,y>=+1.440625545e-03  <x,J^T y>=+1.440633636e-03  eps=5.616e-06  (lambda +1.299e-03, mu -9.588e-04, rho +1.100e-03)  7.8 s
+nyquist_ns=1  order N=4  terms=10  <Jx,y>=+1.439158319e-03  <x,J^T y>=+1.439167222e-03  eps=6.186e-06  (lambda +1.299e-03, mu -9.612e-04, rho +1.101e-03)  9.6 s
+nyquist_ns=3  order N=1  terms=1  <Jx,y>=+1.454842949e-03  <x,J^T y>=+1.471525792e-03  eps=1.147e-02  (lambda +1.383e-03, mu -1.152e-03, rho +1.241e-03)  2.2 s
+nyquist_ns=3  order N=2  terms=3  <Jx,y>=+1.443285272e-03  <x,J^T y>=+1.460979158e-03  eps=1.226e-02  (lambda +1.322e-03, mu -9.785e-04, rho +1.118e-03)  6.1 s
+nyquist_ns=3  order N=3  terms=6  <Jx,y>=+1.440625545e-03  <x,J^T y>=+1.458235035e-03  eps=1.222e-02  (lambda +1.314e-03, mu -9.701e-04, rho +1.114e-03)  7.7 s
+nyquist_ns=3  order N=4  terms=10  <Jx,y>=+1.439158319e-03  <x,J^T y>=+1.456765476e-03  eps=1.223e-02  (lambda +1.314e-03, mu -9.724e-04, rho +1.115e-03)  9.7 s
+order 1: ||uz||=1.9593e-03  ||ux||=5.2664e-03
+order 2: ||uz||=1.9530e-04  ||ux||=3.4408e-04
+order 3: ||uz||=2.3546e-05  ||ux||=2.3861e-05
+Total time: 75.0 s

@@ -1,0 +1,858 @@
+order N=6  method=L-BFGS (memory 40, H0 = identity), step wolfe  max_iter=160  nyquist_ns=2
+step: weak Wolfe line search (c1 0.0001, c2 0.9, at most 10 trials, bisection / doubling), initial step = previous accepted step (iteration 1: Pica secant estimate)
+stop: ||r|| <= ||n|| = 1.3207e+01 (relative 0.1751)
+it   0  misfit 1.618259e+03  ||r||/||d|| 0.75432  alpha 0.0000e+00  |g| 1.332e+03  err vp 0.9953 vs 0.9994 rho 0.9977  ncc vp 0.1046 vs 0.0446 rho 0.1243    188.2 s
+---- timing order 6, up to iteration 0 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                    73.46 s
+  adjoint N=6: adj_extrapolation (6 fields)                    56.84 s
+  adjoint N=6: grad_accumulate (21 terms)                      16.01 s
+  adjoint N=6: preprocessing                                    0.08 s
+  forward+save N=6: TOTAL (wall)                              114.58 s
+  forward+save N=6: extrapolation (7 fields)                   64.25 s
+  forward+save N=6: preprocessing                              11.98 s
+  forward+save N=6: recordings                                 19.63 s
+  forward+save N=6: store_fields                               17.78 s
+  calls: adjoint N=6 10, forward+save N=6 10
+   trial step 1.0971e+00 (max update 4 %), secant alpha 9.2586e-01
+   wolfe trial 1: alpha 9.2586e-01  J 1.103221e+03  sufficient decrease True  curvature True
+it   1  misfit 1.103221e+03  ||r||/||d|| 0.62282  alpha 9.2586e-01  |g| 9.167e+02  err vp 0.9926 vs 0.9986 rho 0.9946  ncc vp 0.1212 vs 0.0643 rho 0.1519    455.2 s
+---- timing order 6, up to iteration 1 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                   147.34 s
+  adjoint N=6: adj_extrapolation (6 fields)                   113.46 s
+  adjoint N=6: grad_accumulate (21 terms)                      32.71 s
+  adjoint N=6: preprocessing                                    0.14 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                              217.18 s
+  forward+save N=6: extrapolation (7 fields)                  127.96 s
+  forward+save N=6: preprocessing                              12.03 s
+  forward+save N=6: recordings                                 39.16 s
+  forward+save N=6: store_fields                               36.15 s
+  calls: adjoint N=6 20, forward N=6 10, forward+save N=6 20
+   wolfe trial 1: alpha 9.2586e-01  J 2.917271e+04  sufficient decrease False  curvature True
+   wolfe trial 2: alpha 4.6293e-01  J 1.320988e+03  sufficient decrease False  curvature True
+   wolfe trial 3: alpha 2.3146e-01  J 9.674506e+02  sufficient decrease True  curvature True
+it   2  misfit 9.674506e+02  ||r||/||d|| 0.58323  alpha 2.3146e-01  |g| 5.242e+02  err vp 0.9905 vs 0.9975 rho 0.9918  ncc vp 0.1375 vs 0.0890 rho 0.1666   1011.0 s
+   wolfe trial 1: alpha 2.3146e-01  J 8.939821e+02  sufficient decrease True  curvature True
+it   3  misfit 8.939821e+02  ||r||/||d|| 0.56065  alpha 2.3146e-01  |g| 4.948e+02  err vp 0.9865 vs 0.9954 rho 0.9880  ncc vp 0.1696 vs 0.1257 rho 0.1837   1194.4 s
+   wolfe trial 1: alpha 2.3146e-01  J 7.947508e+02  sufficient decrease True  curvature True
+it   4  misfit 7.947508e+02  ||r||/||d|| 0.52862  alpha 2.3146e-01  |g| 5.853e+02  err vp 0.9809 vs 0.9923 rho 0.9823  ncc vp 0.2007 vs 0.1497 rho 0.1980   1377.4 s
+   wolfe trial 1: alpha 2.3146e-01  J 1.385034e+03  sufficient decrease False  curvature True
+   wolfe trial 2: alpha 1.1573e-01  J 8.460825e+02  sufficient decrease False  curvature True
+   wolfe trial 3: alpha 5.7866e-02  J 7.866201e+02  sufficient decrease True  curvature True
+it   5  misfit 7.866201e+02  ||r||/||d|| 0.52591  alpha 5.7866e-02  |g| 8.696e+02  err vp 0.9796 vs 0.9915 rho 0.9811  ncc vp 0.2075 vs 0.1548 rho 0.2010   1926.1 s
+---- timing order 6, up to iteration 5 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                   755.88 s
+  adjoint N=6: adj_extrapolation (6 fields)                   580.64 s
+  adjoint N=6: grad_accumulate (21 terms)                     169.50 s
+  adjoint N=6: preprocessing                                    0.61 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             1068.61 s
+  forward+save N=6: extrapolation (7 fields)                  653.97 s
+  forward+save N=6: preprocessing                              12.47 s
+  forward+save N=6: recordings                                203.58 s
+  forward+save N=6: store_fields                              189.13 s
+  calls: adjoint N=6 100, forward N=6 10, forward+save N=6 100
+   wolfe trial 1: alpha 5.7866e-02  J 7.718432e+02  sufficient decrease True  curvature True
+it   6  misfit 7.718432e+02  ||r||/||d|| 0.52095  alpha 5.7866e-02  |g| 6.934e+02  err vp 0.9780 vs 0.9905 rho 0.9799  ncc vp 0.2169 vs 0.1606 rho 0.2042   2116.3 s
+   wolfe trial 1: alpha 5.7866e-02  J 7.450320e+02  sufficient decrease True  curvature True
+it   7  misfit 7.450320e+02  ||r||/||d|| 0.51182  alpha 5.7866e-02  |g| 3.358e+02  err vp 0.9769 vs 0.9898 rho 0.9789  ncc vp 0.2239 vs 0.1673 rho 0.2084   2301.2 s
+   wolfe trial 1: alpha 5.7866e-02  J 7.238076e+02  sufficient decrease True  curvature True
+it   8  misfit 7.238076e+02  ||r||/||d|| 0.50448  alpha 5.7866e-02  |g| 5.235e+02  err vp 0.9750 vs 0.9885 rho 0.9774  ncc vp 0.2345 vs 0.1751 rho 0.2132   2485.3 s
+   wolfe trial 1: alpha 5.7866e-02  J 7.018179e+02  sufficient decrease True  curvature True
+it   9  misfit 7.018179e+02  ||r||/||d|| 0.49675  alpha 5.7866e-02  |g| 4.839e+02  err vp 0.9729 vs 0.9872 rho 0.9760  ncc vp 0.2456 vs 0.1827 rho 0.2179   2669.5 s
+   wolfe trial 1: alpha 5.7866e-02  J 6.842100e+02  sufficient decrease True  curvature True
+it  10  misfit 6.842100e+02  ||r||/||d|| 0.49048  alpha 5.7866e-02  |g| 4.612e+02  err vp 0.9708 vs 0.9858 rho 0.9749  ncc vp 0.2563 vs 0.1898 rho 0.2225   2853.6 s
+---- timing order 6, up to iteration 10 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  1138.74 s
+  adjoint N=6: adj_extrapolation (6 fields)                   874.80 s
+  adjoint N=6: grad_accumulate (21 terms)                     255.32 s
+  adjoint N=6: preprocessing                                    0.89 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             1602.54 s
+  forward+save N=6: extrapolation (7 fields)                  984.02 s
+  forward+save N=6: preprocessing                              12.83 s
+  forward+save N=6: recordings                                306.56 s
+  forward+save N=6: store_fields                              284.94 s
+  calls: adjoint N=6 150, forward N=6 10, forward+save N=6 150
+   wolfe trial 1: alpha 5.7866e-02  J 6.698839e+02  sufficient decrease True  curvature True
+it  11  misfit 6.698839e+02  ||r||/||d|| 0.48532  alpha 5.7866e-02  |g| 3.644e+02  err vp 0.9686 vs 0.9843 rho 0.9742  ncc vp 0.2661 vs 0.1960 rho 0.2266   3045.2 s
+   wolfe trial 1: alpha 5.7866e-02  J 6.554876e+02  sufficient decrease True  curvature True
+it  12  misfit 6.554876e+02  ||r||/||d|| 0.48008  alpha 5.7866e-02  |g| 3.389e+02  err vp 0.9660 vs 0.9826 rho 0.9738  ncc vp 0.2775 vs 0.2036 rho 0.2315   3229.7 s
+   wolfe trial 1: alpha 5.7866e-02  J 6.405677e+02  sufficient decrease True  curvature True
+it  13  misfit 6.405677e+02  ||r||/||d|| 0.47458  alpha 5.7866e-02  |g| 3.500e+02  err vp 0.9631 vs 0.9805 rho 0.9739  ncc vp 0.2895 vs 0.2120 rho 0.2369   3414.3 s
+   wolfe trial 1: alpha 5.7866e-02  J 6.208566e+02  sufficient decrease True  curvature True
+it  14  misfit 6.208566e+02  ||r||/||d|| 0.46722  alpha 5.7866e-02  |g| 4.076e+02  err vp 0.9599 vs 0.9782 rho 0.9747  ncc vp 0.3025 vs 0.2218 rho 0.2430   3595.5 s
+   wolfe trial 1: alpha 5.7866e-02  J 5.977260e+02  sufficient decrease True  curvature True
+it  15  misfit 5.977260e+02  ||r||/||d|| 0.45844  alpha 5.7866e-02  |g| 5.215e+02  err vp 0.9566 vs 0.9757 rho 0.9763  ncc vp 0.3149 vs 0.2320 rho 0.2493   3780.7 s
+---- timing order 6, up to iteration 15 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  1520.19 s
+  adjoint N=6: adj_extrapolation (6 fields)                  1167.88 s
+  adjoint N=6: grad_accumulate (21 terms)                     340.81 s
+  adjoint N=6: preprocessing                                    1.19 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             2135.35 s
+  forward+save N=6: extrapolation (7 fields)                 1313.62 s
+  forward+save N=6: preprocessing                              13.21 s
+  forward+save N=6: recordings                                409.05 s
+  forward+save N=6: store_fields                              380.57 s
+  calls: adjoint N=6 200, forward N=6 10, forward+save N=6 200
+   wolfe trial 1: alpha 5.7866e-02  J 5.740647e+02  sufficient decrease True  curvature True
+it  16  misfit 5.740647e+02  ||r||/||d|| 0.44927  alpha 5.7866e-02  |g| 5.186e+02  err vp 0.9537 vs 0.9732 rho 0.9780  ncc vp 0.3261 vs 0.2422 rho 0.2557   3970.9 s
+   wolfe trial 1: alpha 5.7866e-02  J 5.555905e+02  sufficient decrease True  curvature True
+it  17  misfit 5.555905e+02  ||r||/||d|| 0.44198  alpha 5.7866e-02  |g| 6.011e+02  err vp 0.9506 vs 0.9706 rho 0.9805  ncc vp 0.3361 vs 0.2522 rho 0.2623   4155.2 s
+   wolfe trial 1: alpha 5.7866e-02  J 5.567898e+02  sufficient decrease False  curvature True
+   wolfe trial 2: alpha 2.8933e-02  J 5.417969e+02  sufficient decrease True  curvature True
+it  18  misfit 5.417969e+02  ||r||/||d|| 0.43646  alpha 2.8933e-02  |g| 4.025e+02  err vp 0.9497 vs 0.9697 rho 0.9810  ncc vp 0.3392 vs 0.2561 rho 0.2649   4520.2 s
+   wolfe trial 1: alpha 2.8933e-02  J 5.300139e+02  sufficient decrease True  curvature True
+it  19  misfit 5.300139e+02  ||r||/||d|| 0.43169  alpha 2.8933e-02  |g| 4.448e+02  err vp 0.9494 vs 0.9693 rho 0.9807  ncc vp 0.3403 vs 0.2582 rho 0.2662   4703.5 s
+   wolfe trial 1: alpha 2.8933e-02  J 5.187960e+02  sufficient decrease True  curvature True
+it  20  misfit 5.187960e+02  ||r||/||d|| 0.42710  alpha 2.8933e-02  |g| 4.193e+02  err vp 0.9481 vs 0.9683 rho 0.9820  ncc vp 0.3442 vs 0.2620 rho 0.2686   4886.2 s
+---- timing order 6, up to iteration 20 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  1975.80 s
+  adjoint N=6: adj_extrapolation (6 fields)                  1517.53 s
+  adjoint N=6: grad_accumulate (21 terms)                     443.33 s
+  adjoint N=6: preprocessing                                    1.54 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             2773.27 s
+  forward+save N=6: extrapolation (7 fields)                 1707.12 s
+  forward+save N=6: preprocessing                              13.54 s
+  forward+save N=6: recordings                                532.43 s
+  forward+save N=6: store_fields                              495.57 s
+  calls: adjoint N=6 260, forward N=6 10, forward+save N=6 260
+   wolfe trial 1: alpha 2.8933e-02  J 5.075533e+02  sufficient decrease True  curvature True
+it  21  misfit 5.075533e+02  ||r||/||d|| 0.42244  alpha 2.8933e-02  |g| 3.435e+02  err vp 0.9462 vs 0.9668 rho 0.9847  ncc vp 0.3499 vs 0.2671 rho 0.2719   5077.8 s
+   wolfe trial 1: alpha 2.8933e-02  J 4.983462e+02  sufficient decrease True  curvature True
+it  22  misfit 4.983462e+02  ||r||/||d|| 0.41860  alpha 2.8933e-02  |g| 3.233e+02  err vp 0.9443 vs 0.9652 rho 0.9879  ncc vp 0.3557 vs 0.2721 rho 0.2751   5261.5 s
+   wolfe trial 1: alpha 2.8933e-02  J 4.896120e+02  sufficient decrease True  curvature True
+it  23  misfit 4.896120e+02  ||r||/||d|| 0.41491  alpha 2.8933e-02  |g| 2.543e+02  err vp 0.9423 vs 0.9636 rho 0.9916  ncc vp 0.3614 vs 0.2772 rho 0.2784   5444.5 s
+   wolfe trial 1: alpha 2.8933e-02  J 4.814712e+02  sufficient decrease True  curvature True
+it  24  misfit 4.814712e+02  ||r||/||d|| 0.41145  alpha 2.8933e-02  |g| 2.324e+02  err vp 0.9403 vs 0.9618 rho 0.9957  ncc vp 0.3672 vs 0.2827 rho 0.2818   5627.6 s
+   wolfe trial 1: alpha 2.8933e-02  J 4.739536e+02  sufficient decrease True  curvature True
+it  25  misfit 4.739536e+02  ||r||/||d|| 0.40822  alpha 2.8933e-02  |g| 2.135e+02  err vp 0.9382 vs 0.9601 rho 1.0003  ncc vp 0.3729 vs 0.2882 rho 0.2853   5809.9 s
+---- timing order 6, up to iteration 25 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  2355.45 s
+  adjoint N=6: adj_extrapolation (6 fields)                  1808.79 s
+  adjoint N=6: grad_accumulate (21 terms)                     528.82 s
+  adjoint N=6: preprocessing                                    1.83 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             3303.92 s
+  forward+save N=6: extrapolation (7 fields)                 2034.98 s
+  forward+save N=6: preprocessing                              13.81 s
+  forward+save N=6: recordings                                634.67 s
+  forward+save N=6: store_fields                              591.09 s
+  calls: adjoint N=6 310, forward N=6 10, forward+save N=6 310
+   wolfe trial 1: alpha 2.8933e-02  J 4.665449e+02  sufficient decrease True  curvature True
+it  26  misfit 4.665449e+02  ||r||/||d|| 0.40502  alpha 2.8933e-02  |g| 2.196e+02  err vp 0.9361 vs 0.9582 rho 1.0053  ncc vp 0.3784 vs 0.2938 rho 0.2888   5999.4 s
+   wolfe trial 1: alpha 2.8933e-02  J 4.587908e+02  sufficient decrease True  curvature True
+it  27  misfit 4.587908e+02  ||r||/||d|| 0.40164  alpha 2.8933e-02  |g| 2.250e+02  err vp 0.9341 vs 0.9564 rho 1.0103  ncc vp 0.3838 vs 0.2995 rho 0.2923   6183.5 s
+   wolfe trial 1: alpha 2.8933e-02  J 4.505198e+02  sufficient decrease True  curvature True
+it  28  misfit 4.505198e+02  ||r||/||d|| 0.39800  alpha 2.8933e-02  |g| 2.520e+02  err vp 0.9320 vs 0.9545 rho 1.0157  ncc vp 0.3890 vs 0.3053 rho 0.2958   6367.1 s
+   wolfe trial 1: alpha 2.8933e-02  J 4.416022e+02  sufficient decrease True  curvature True
+it  29  misfit 4.416022e+02  ||r||/||d|| 0.39404  alpha 2.8933e-02  |g| 2.509e+02  err vp 0.9298 vs 0.9526 rho 1.0216  ncc vp 0.3942 vs 0.3112 rho 0.2992   6550.0 s
+   wolfe trial 1: alpha 2.8933e-02  J 4.321377e+02  sufficient decrease True  curvature True
+it  30  misfit 4.321377e+02  ||r||/||d|| 0.38980  alpha 2.8933e-02  |g| 2.814e+02  err vp 0.9276 vs 0.9505 rho 1.0277  ncc vp 0.3995 vs 0.3176 rho 0.3029   6732.5 s
+---- timing order 6, up to iteration 30 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  2733.94 s
+  adjoint N=6: adj_extrapolation (6 fields)                  2099.13 s
+  adjoint N=6: grad_accumulate (21 terms)                     614.11 s
+  adjoint N=6: preprocessing                                    2.12 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             3833.82 s
+  forward+save N=6: extrapolation (7 fields)                 2361.98 s
+  forward+save N=6: preprocessing                              14.09 s
+  forward+save N=6: recordings                                736.93 s
+  forward+save N=6: store_fields                              686.73 s
+  calls: adjoint N=6 360, forward N=6 10, forward+save N=6 360
+   wolfe trial 1: alpha 2.8933e-02  J 4.231471e+02  sufficient decrease True  curvature True
+it  31  misfit 4.231471e+02  ||r||/||d|| 0.38572  alpha 2.8933e-02  |g| 2.569e+02  err vp 0.9255 vs 0.9485 rho 1.0335  ncc vp 0.4043 vs 0.3236 rho 0.3062   6925.0 s
+   wolfe trial 1: alpha 2.8933e-02  J 4.149531e+02  sufficient decrease True  curvature True
+it  32  misfit 4.149531e+02  ||r||/||d|| 0.38197  alpha 2.8933e-02  |g| 2.293e+02  err vp 0.9237 vs 0.9467 rho 1.0388  ncc vp 0.4086 vs 0.3292 rho 0.3092   7109.1 s
+   wolfe trial 1: alpha 2.8933e-02  J 4.075666e+02  sufficient decrease True  curvature True
+it  33  misfit 4.075666e+02  ||r||/||d|| 0.37855  alpha 2.8933e-02  |g| 2.274e+02  err vp 0.9220 vs 0.9450 rho 1.0432  ncc vp 0.4125 vs 0.3344 rho 0.3119   7293.2 s
+   wolfe trial 1: alpha 2.8933e-02  J 4.005142e+02  sufficient decrease True  curvature True
+it  34  misfit 4.005142e+02  ||r||/||d|| 0.37526  alpha 2.8933e-02  |g| 1.974e+02  err vp 0.9205 vs 0.9434 rho 1.0466  ncc vp 0.4160 vs 0.3394 rho 0.3145   7476.7 s
+   wolfe trial 1: alpha 2.8933e-02  J 3.938845e+02  sufficient decrease True  curvature True
+it  35  misfit 3.938845e+02  ||r||/||d|| 0.37215  alpha 2.8933e-02  |g| 2.409e+02  err vp 0.9189 vs 0.9418 rho 1.0502  ncc vp 0.4196 vs 0.3443 rho 0.3169   7660.6 s
+---- timing order 6, up to iteration 35 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  3114.43 s
+  adjoint N=6: adj_extrapolation (6 fields)                  2391.29 s
+  adjoint N=6: grad_accumulate (21 terms)                     699.58 s
+  adjoint N=6: preprocessing                                    2.41 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             4364.66 s
+  forward+save N=6: extrapolation (7 fields)                 2690.13 s
+  forward+save N=6: preprocessing                              14.36 s
+  forward+save N=6: recordings                                839.06 s
+  forward+save N=6: store_fields                              782.28 s
+  calls: adjoint N=6 410, forward N=6 10, forward+save N=6 410
+   wolfe trial 1: alpha 2.8933e-02  J 3.872781e+02  sufficient decrease True  curvature True
+it  36  misfit 3.872781e+02  ||r||/||d|| 0.36901  alpha 2.8933e-02  |g| 2.721e+02  err vp 0.9174 vs 0.9401 rho 1.0539  ncc vp 0.4232 vs 0.3494 rho 0.3194   7852.5 s
+   wolfe trial 1: alpha 2.8933e-02  J 3.805601e+02  sufficient decrease True  curvature True
+it  37  misfit 3.805601e+02  ||r||/||d|| 0.36580  alpha 2.8933e-02  |g| 2.920e+02  err vp 0.9156 vs 0.9383 rho 1.0587  ncc vp 0.4272 vs 0.3546 rho 0.3219   8036.4 s
+   wolfe trial 1: alpha 2.8933e-02  J 3.735667e+02  sufficient decrease True  curvature True
+it  38  misfit 3.735667e+02  ||r||/||d|| 0.36242  alpha 2.8933e-02  |g| 2.594e+02  err vp 0.9135 vs 0.9362 rho 1.0664  ncc vp 0.4315 vs 0.3598 rho 0.3243   8220.4 s
+   wolfe trial 1: alpha 2.8933e-02  J 3.667345e+02  sufficient decrease True  curvature True
+it  39  misfit 3.667345e+02  ||r||/||d|| 0.35909  alpha 2.8933e-02  |g| 2.371e+02  err vp 0.9113 vs 0.9341 rho 1.0766  ncc vp 0.4359 vs 0.3648 rho 0.3266   8404.8 s
+   wolfe trial 1: alpha 2.8933e-02  J 3.609840e+02  sufficient decrease True  curvature True
+it  40  misfit 3.609840e+02  ||r||/||d|| 0.35626  alpha 2.8933e-02  |g| 2.536e+02  err vp 0.9090 vs 0.9320 rho 1.0879  ncc vp 0.4402 vs 0.3697 rho 0.3289   8588.4 s
+---- timing order 6, up to iteration 40 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  3495.29 s
+  adjoint N=6: adj_extrapolation (6 fields)                  2683.89 s
+  adjoint N=6: grad_accumulate (21 terms)                     784.97 s
+  adjoint N=6: preprocessing                                    2.71 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             4896.44 s
+  forward+save N=6: extrapolation (7 fields)                 3019.32 s
+  forward+save N=6: preprocessing                              14.63 s
+  forward+save N=6: recordings                                941.32 s
+  forward+save N=6: store_fields                              877.61 s
+  calls: adjoint N=6 460, forward N=6 10, forward+save N=6 460
+   wolfe trial 1: alpha 2.8933e-02  J 3.560774e+02  sufficient decrease True  curvature True
+it  41  misfit 3.560774e+02  ||r||/||d|| 0.35384  alpha 2.8933e-02  |g| 2.855e+02  err vp 0.9069 vs 0.9299 rho 1.0989  ncc vp 0.4441 vs 0.3744 rho 0.3311   8780.4 s
+   wolfe trial 1: alpha 2.8933e-02  J 3.496799e+02  sufficient decrease True  curvature True
+it  42  misfit 3.496799e+02  ||r||/||d|| 0.35064  alpha 2.8933e-02  |g| 3.656e+02  err vp 0.9062 vs 0.9288 rho 1.0998  ncc vp 0.4458 vs 0.3773 rho 0.3324   8963.9 s
+   wolfe trial 1: alpha 2.8933e-02  J 3.420436e+02  sufficient decrease True  curvature True
+it  43  misfit 3.420436e+02  ||r||/||d|| 0.34679  alpha 2.8933e-02  |g| 2.453e+02  err vp 0.9043 vs 0.9267 rho 1.1064  ncc vp 0.4496 vs 0.3829 rho 0.3349   9147.4 s
+   wolfe trial 1: alpha 2.8933e-02  J 3.379605e+02  sufficient decrease True  curvature True
+it  44  misfit 3.379605e+02  ||r||/||d|| 0.34472  alpha 2.8933e-02  |g| 1.861e+02  err vp 0.9025 vs 0.9246 rho 1.1135  ncc vp 0.4531 vs 0.3878 rho 0.3371   9331.6 s
+   wolfe trial 1: alpha 2.8933e-02  J 3.336727e+02  sufficient decrease True  curvature True
+it  45  misfit 3.336727e+02  ||r||/||d|| 0.34252  alpha 2.8933e-02  |g| 1.766e+02  err vp 0.9008 vs 0.9227 rho 1.1188  ncc vp 0.4564 vs 0.3926 rho 0.3392   9515.8 s
+---- timing order 6, up to iteration 45 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  3875.11 s
+  adjoint N=6: adj_extrapolation (6 fields)                  2975.64 s
+  adjoint N=6: grad_accumulate (21 terms)                     870.16 s
+  adjoint N=6: preprocessing                                    3.00 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             5427.38 s
+  forward+save N=6: extrapolation (7 fields)                 3348.28 s
+  forward+save N=6: preprocessing                              14.92 s
+  forward+save N=6: recordings                               1043.31 s
+  forward+save N=6: store_fields                              972.59 s
+  calls: adjoint N=6 510, forward N=6 10, forward+save N=6 510
+   wolfe trial 1: alpha 2.8933e-02  J 3.289369e+02  sufficient decrease True  curvature True
+it  46  misfit 3.289369e+02  ||r||/||d|| 0.34008  alpha 2.8933e-02  |g| 2.090e+02  err vp 0.8990 vs 0.9206 rho 1.1261  ncc vp 0.4598 vs 0.3975 rho 0.3413   9707.6 s
+   wolfe trial 1: alpha 2.8933e-02  J 3.244122e+02  sufficient decrease True  curvature True
+it  47  misfit 3.244122e+02  ||r||/||d|| 0.33774  alpha 2.8933e-02  |g| 2.213e+02  err vp 0.8972 vs 0.9185 rho 1.1336  ncc vp 0.4631 vs 0.4024 rho 0.3434   9890.5 s
+   wolfe trial 1: alpha 2.8933e-02  J 3.196054e+02  sufficient decrease True  curvature True
+it  48  misfit 3.196054e+02  ||r||/||d|| 0.33522  alpha 2.8933e-02  |g| 1.749e+02  err vp 0.8954 vs 0.9164 rho 1.1404  ncc vp 0.4664 vs 0.4073 rho 0.3455  10074.9 s
+   wolfe trial 1: alpha 2.8933e-02  J 3.149042e+02  sufficient decrease True  curvature True
+it  49  misfit 3.149042e+02  ||r||/||d|| 0.33275  alpha 2.8933e-02  |g| 2.195e+02  err vp 0.8935 vs 0.9140 rho 1.1487  ncc vp 0.4698 vs 0.4124 rho 0.3476  10257.5 s
+   wolfe trial 1: alpha 2.8933e-02  J 3.104827e+02  sufficient decrease True  curvature True
+it  50  misfit 3.104827e+02  ||r||/||d|| 0.33041  alpha 2.8933e-02  |g| 2.161e+02  err vp 0.8919 vs 0.9119 rho 1.1533  ncc vp 0.4728 vs 0.4174 rho 0.3497  10435.0 s
+---- timing order 6, up to iteration 50 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  4253.02 s
+  adjoint N=6: adj_extrapolation (6 fields)                  3265.89 s
+  adjoint N=6: grad_accumulate (21 terms)                     954.98 s
+  adjoint N=6: preprocessing                                    3.29 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             5953.82 s
+  forward+save N=6: extrapolation (7 fields)                 3674.34 s
+  forward+save N=6: preprocessing                              15.19 s
+  forward+save N=6: recordings                               1144.30 s
+  forward+save N=6: store_fields                             1067.02 s
+  calls: adjoint N=6 560, forward N=6 10, forward+save N=6 560
+   wolfe trial 1: alpha 2.8933e-02  J 3.057371e+02  sufficient decrease True  curvature True
+it  51  misfit 3.057371e+02  ||r||/||d|| 0.32787  alpha 2.8933e-02  |g| 3.512e+02  err vp 0.8900 vs 0.9099 rho 1.1625  ncc vp 0.4759 vs 0.4214 rho 0.3514  10621.1 s
+   wolfe trial 1: alpha 2.8933e-02  J 3.114061e+02  sufficient decrease False  curvature True
+   wolfe trial 2: alpha 1.4467e-02  J 3.017692e+02  sufficient decrease True  curvature True
+it  52  misfit 3.017692e+02  ||r||/||d|| 0.32574  alpha 1.4467e-02  |g| 3.124e+02  err vp 0.8900 vs 0.9096 rho 1.1578  ncc vp 0.4766 vs 0.4228 rho 0.3520  10974.6 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.990542e+02  sufficient decrease True  curvature True
+it  53  misfit 2.990542e+02  ||r||/||d|| 0.32427  alpha 1.4467e-02  |g| 1.569e+02  err vp 0.8891 vs 0.9087 rho 1.1635  ncc vp 0.4778 vs 0.4245 rho 0.3527  11152.5 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.974100e+02  sufficient decrease True  curvature True
+it  54  misfit 2.974100e+02  ||r||/||d|| 0.32338  alpha 1.4467e-02  |g| 1.339e+02  err vp 0.8882 vs 0.9077 rho 1.1674  ncc vp 0.4792 vs 0.4266 rho 0.3535  11330.2 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.955589e+02  sufficient decrease True  curvature True
+it  55  misfit 2.955589e+02  ||r||/||d|| 0.32237  alpha 1.4467e-02  |g| 1.385e+02  err vp 0.8874 vs 0.9066 rho 1.1709  ncc vp 0.4806 vs 0.4288 rho 0.3545  11508.1 s
+---- timing order 6, up to iteration 55 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  4695.41 s
+  adjoint N=6: adj_extrapolation (6 fields)                  3605.06 s
+  adjoint N=6: grad_accumulate (21 terms)                    1054.89 s
+  adjoint N=6: preprocessing                                    3.63 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             6569.50 s
+  forward+save N=6: extrapolation (7 fields)                 4057.03 s
+  forward+save N=6: preprocessing                              15.51 s
+  forward+save N=6: recordings                               1261.56 s
+  forward+save N=6: store_fields                             1176.92 s
+  calls: adjoint N=6 620, forward N=6 10, forward+save N=6 620
+   wolfe trial 1: alpha 1.4467e-02  J 2.934374e+02  sufficient decrease True  curvature True
+it  56  misfit 2.934374e+02  ||r||/||d|| 0.32121  alpha 1.4467e-02  |g| 1.454e+02  err vp 0.8865 vs 0.9055 rho 1.1745  ncc vp 0.4822 vs 0.4312 rho 0.3554  11691.5 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.913403e+02  sufficient decrease True  curvature True
+it  57  misfit 2.913403e+02  ||r||/||d|| 0.32006  alpha 1.4467e-02  |g| 1.620e+02  err vp 0.8855 vs 0.9044 rho 1.1780  ncc vp 0.4837 vs 0.4336 rho 0.3564  11869.3 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.892737e+02  sufficient decrease True  curvature True
+it  58  misfit 2.892737e+02  ||r||/||d|| 0.31892  alpha 1.4467e-02  |g| 1.493e+02  err vp 0.8846 vs 0.9032 rho 1.1814  ncc vp 0.4853 vs 0.4360 rho 0.3574  12046.4 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.871674e+02  sufficient decrease True  curvature True
+it  59  misfit 2.871674e+02  ||r||/||d|| 0.31776  alpha 1.4467e-02  |g| 1.704e+02  err vp 0.8837 vs 0.9020 rho 1.1847  ncc vp 0.4869 vs 0.4384 rho 0.3584  12224.9 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.851864e+02  sufficient decrease True  curvature True
+it  60  misfit 2.851864e+02  ||r||/||d|| 0.31666  alpha 1.4467e-02  |g| 1.468e+02  err vp 0.8828 vs 0.9009 rho 1.1880  ncc vp 0.4885 vs 0.4409 rho 0.3594  12403.1 s
+---- timing order 6, up to iteration 60 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  5065.01 s
+  adjoint N=6: adj_extrapolation (6 fields)                  3888.27 s
+  adjoint N=6: grad_accumulate (21 terms)                    1138.50 s
+  adjoint N=6: preprocessing                                    3.91 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             7082.91 s
+  forward+save N=6: extrapolation (7 fields)                 4375.68 s
+  forward+save N=6: preprocessing                              16.07 s
+  forward+save N=6: recordings                               1359.10 s
+  forward+save N=6: store_fields                             1268.95 s
+  calls: adjoint N=6 670, forward N=6 10, forward+save N=6 670
+   wolfe trial 1: alpha 1.4467e-02  J 2.833132e+02  sufficient decrease True  curvature True
+it  61  misfit 2.833132e+02  ||r||/||d|| 0.31562  alpha 1.4467e-02  |g| 1.383e+02  err vp 0.8819 vs 0.8997 rho 1.1914  ncc vp 0.4901 vs 0.4433 rho 0.3604  12589.1 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.814404e+02  sufficient decrease True  curvature True
+it  62  misfit 2.814404e+02  ||r||/||d|| 0.31457  alpha 1.4467e-02  |g| 1.344e+02  err vp 0.8809 vs 0.8985 rho 1.1947  ncc vp 0.4916 vs 0.4457 rho 0.3614  12767.3 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.796682e+02  sufficient decrease True  curvature True
+it  63  misfit 2.796682e+02  ||r||/||d|| 0.31358  alpha 1.4467e-02  |g| 1.174e+02  err vp 0.8800 vs 0.8973 rho 1.1977  ncc vp 0.4932 vs 0.4481 rho 0.3624  12945.3 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.780012e+02  sufficient decrease True  curvature True
+it  64  misfit 2.780012e+02  ||r||/||d|| 0.31265  alpha 1.4467e-02  |g| 1.284e+02  err vp 0.8791 vs 0.8962 rho 1.2011  ncc vp 0.4947 vs 0.4504 rho 0.3633  13123.0 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.762213e+02  sufficient decrease True  curvature True
+it  65  misfit 2.762213e+02  ||r||/||d|| 0.31164  alpha 1.4467e-02  |g| 1.146e+02  err vp 0.8782 vs 0.8950 rho 1.2037  ncc vp 0.4962 vs 0.4528 rho 0.3643  13301.2 s
+---- timing order 6, up to iteration 65 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  5434.90 s
+  adjoint N=6: adj_extrapolation (6 fields)                  4171.45 s
+  adjoint N=6: grad_accumulate (21 terms)                    1222.42 s
+  adjoint N=6: preprocessing                                    4.20 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             7598.63 s
+  forward+save N=6: extrapolation (7 fields)                 4695.23 s
+  forward+save N=6: preprocessing                              17.30 s
+  forward+save N=6: recordings                               1456.91 s
+  forward+save N=6: store_fields                             1361.47 s
+  calls: adjoint N=6 720, forward N=6 10, forward+save N=6 720
+   wolfe trial 1: alpha 1.4467e-02  J 2.744761e+02  sufficient decrease True  curvature True
+it  66  misfit 2.744761e+02  ||r||/||d|| 0.31066  alpha 1.4467e-02  |g| 1.291e+02  err vp 0.8773 vs 0.8939 rho 1.2067  ncc vp 0.4976 vs 0.4550 rho 0.3653  13485.0 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.726450e+02  sufficient decrease True  curvature True
+it  67  misfit 2.726450e+02  ||r||/||d|| 0.30962  alpha 1.4467e-02  |g| 1.243e+02  err vp 0.8765 vs 0.8927 rho 1.2093  ncc vp 0.4991 vs 0.4573 rho 0.3662  13662.2 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.708383e+02  sufficient decrease True  curvature True
+it  68  misfit 2.708383e+02  ||r||/||d|| 0.30859  alpha 1.4467e-02  |g| 1.276e+02  err vp 0.8756 vs 0.8916 rho 1.2119  ncc vp 0.5005 vs 0.4596 rho 0.3672  13839.7 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.689280e+02  sufficient decrease True  curvature True
+it  69  misfit 2.689280e+02  ||r||/||d|| 0.30750  alpha 1.4467e-02  |g| 1.286e+02  err vp 0.8747 vs 0.8905 rho 1.2144  ncc vp 0.5020 vs 0.4618 rho 0.3681  14017.1 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.670866e+02  sufficient decrease True  curvature True
+it  70  misfit 2.670866e+02  ||r||/||d|| 0.30645  alpha 1.4467e-02  |g| 1.480e+02  err vp 0.8739 vs 0.8893 rho 1.2162  ncc vp 0.5034 vs 0.4641 rho 0.3691  14194.9 s
+---- timing order 6, up to iteration 70 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  5803.27 s
+  adjoint N=6: adj_extrapolation (6 fields)                  4453.70 s
+  adjoint N=6: grad_accumulate (21 terms)                    1305.78 s
+  adjoint N=6: preprocessing                                    4.48 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             8111.91 s
+  forward+save N=6: extrapolation (7 fields)                 5013.73 s
+  forward+save N=6: preprocessing                              17.56 s
+  forward+save N=6: recordings                               1554.51 s
+  forward+save N=6: store_fields                             1453.77 s
+  calls: adjoint N=6 770, forward N=6 10, forward+save N=6 770
+   wolfe trial 1: alpha 1.4467e-02  J 2.652943e+02  sufficient decrease True  curvature True
+it  71  misfit 2.652943e+02  ||r||/||d|| 0.30542  alpha 1.4467e-02  |g| 1.267e+02  err vp 0.8730 vs 0.8882 rho 1.2190  ncc vp 0.5048 vs 0.4663 rho 0.3701  14381.4 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.633930e+02  sufficient decrease True  curvature True
+it  72  misfit 2.633930e+02  ||r||/||d|| 0.30432  alpha 1.4467e-02  |g| 1.567e+02  err vp 0.8721 vs 0.8870 rho 1.2204  ncc vp 0.5063 vs 0.4687 rho 0.3711  14559.3 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.614270e+02  sufficient decrease True  curvature True
+it  73  misfit 2.614270e+02  ||r||/||d|| 0.30318  alpha 1.4467e-02  |g| 1.284e+02  err vp 0.8712 vs 0.8857 rho 1.2218  ncc vp 0.5079 vs 0.4712 rho 0.3722  14737.8 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.592329e+02  sufficient decrease True  curvature True
+it  74  misfit 2.592329e+02  ||r||/||d|| 0.30191  alpha 1.4467e-02  |g| 1.470e+02  err vp 0.8702 vs 0.8845 rho 1.2242  ncc vp 0.5095 vs 0.4736 rho 0.3734  14916.6 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.573285e+02  sufficient decrease True  curvature True
+it  75  misfit 2.573285e+02  ||r||/||d|| 0.30080  alpha 1.4467e-02  |g| 1.912e+02  err vp 0.8695 vs 0.8836 rho 1.2249  ncc vp 0.5106 vs 0.4753 rho 0.3742  15094.6 s
+---- timing order 6, up to iteration 75 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  6174.16 s
+  adjoint N=6: adj_extrapolation (6 fields)                  4738.17 s
+  adjoint N=6: grad_accumulate (21 terms)                    1389.42 s
+  adjoint N=6: preprocessing                                    4.76 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             8625.94 s
+  forward+save N=6: extrapolation (7 fields)                 5332.54 s
+  forward+save N=6: preprocessing                              18.15 s
+  forward+save N=6: recordings                               1652.20 s
+  forward+save N=6: store_fields                             1546.08 s
+  calls: adjoint N=6 820, forward N=6 10, forward+save N=6 820
+   wolfe trial 1: alpha 1.4467e-02  J 2.546445e+02  sufficient decrease True  curvature True
+it  76  misfit 2.546445e+02  ||r||/||d|| 0.29922  alpha 1.4467e-02  |g| 1.622e+02  err vp 0.8691 vs 0.8830 rho 1.2248  ncc vp 0.5115 vs 0.4767 rho 0.3749  15279.0 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.525446e+02  sufficient decrease True  curvature True
+it  77  misfit 2.525446e+02  ||r||/||d|| 0.29799  alpha 1.4467e-02  |g| 1.868e+02  err vp 0.8682 vs 0.8819 rho 1.2289  ncc vp 0.5127 vs 0.4785 rho 0.3756  15456.3 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.507444e+02  sufficient decrease True  curvature True
+it  78  misfit 2.507444e+02  ||r||/||d|| 0.29692  alpha 1.4467e-02  |g| 1.300e+02  err vp 0.8673 vs 0.8807 rho 1.2324  ncc vp 0.5140 vs 0.4806 rho 0.3765  15633.7 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.493673e+02  sufficient decrease True  curvature True
+it  79  misfit 2.493673e+02  ||r||/||d|| 0.29611  alpha 1.4467e-02  |g| 1.066e+02  err vp 0.8664 vs 0.8795 rho 1.2352  ncc vp 0.5154 vs 0.4828 rho 0.3773  15811.0 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.481780e+02  sufficient decrease True  curvature True
+it  80  misfit 2.481780e+02  ||r||/||d|| 0.29540  alpha 1.4467e-02  |g| 1.234e+02  err vp 0.8654 vs 0.8782 rho 1.2381  ncc vp 0.5167 vs 0.4850 rho 0.3782  15987.9 s
+---- timing order 6, up to iteration 80 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  6543.35 s
+  adjoint N=6: adj_extrapolation (6 fields)                  5021.25 s
+  adjoint N=6: grad_accumulate (21 terms)                    1472.77 s
+  adjoint N=6: preprocessing                                    5.04 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             9137.59 s
+  forward+save N=6: extrapolation (7 fields)                 5649.72 s
+  forward+save N=6: preprocessing                              18.41 s
+  forward+save N=6: recordings                               1749.66 s
+  forward+save N=6: store_fields                             1638.21 s
+  calls: adjoint N=6 870, forward N=6 10, forward+save N=6 870
+   wolfe trial 1: alpha 1.4467e-02  J 2.469695e+02  sufficient decrease True  curvature True
+it  81  misfit 2.469695e+02  ||r||/||d|| 0.29468  alpha 1.4467e-02  |g| 1.164e+02  err vp 0.8645 vs 0.8770 rho 1.2413  ncc vp 0.5182 vs 0.4873 rho 0.3792  16173.7 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.457436e+02  sufficient decrease True  curvature True
+it  82  misfit 2.457436e+02  ||r||/||d|| 0.29395  alpha 1.4467e-02  |g| 1.324e+02  err vp 0.8635 vs 0.8757 rho 1.2440  ncc vp 0.5196 vs 0.4896 rho 0.3802  16350.9 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.443660e+02  sufficient decrease True  curvature True
+it  83  misfit 2.443660e+02  ||r||/||d|| 0.29312  alpha 1.4467e-02  |g| 1.250e+02  err vp 0.8626 vs 0.8745 rho 1.2462  ncc vp 0.5210 vs 0.4917 rho 0.3812  16528.0 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.428177e+02  sufficient decrease True  curvature True
+it  84  misfit 2.428177e+02  ||r||/||d|| 0.29219  alpha 1.4467e-02  |g| 1.551e+02  err vp 0.8617 vs 0.8734 rho 1.2484  ncc vp 0.5224 vs 0.4936 rho 0.3821  16706.1 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.410929e+02  sufficient decrease True  curvature True
+it  85  misfit 2.410929e+02  ||r||/||d|| 0.29115  alpha 1.4467e-02  |g| 1.367e+02  err vp 0.8609 vs 0.8724 rho 1.2497  ncc vp 0.5236 vs 0.4953 rho 0.3830  16883.6 s
+---- timing order 6, up to iteration 85 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  6912.04 s
+  adjoint N=6: adj_extrapolation (6 fields)                  5303.60 s
+  adjoint N=6: grad_accumulate (21 terms)                    1556.35 s
+  adjoint N=6: preprocessing                                    5.33 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                             9650.35 s
+  forward+save N=6: extrapolation (7 fields)                 5968.49 s
+  forward+save N=6: preprocessing                              18.67 s
+  forward+save N=6: recordings                               1847.04 s
+  forward+save N=6: store_fields                             1729.98 s
+  calls: adjoint N=6 920, forward N=6 10, forward+save N=6 920
+   wolfe trial 1: alpha 1.4467e-02  J 2.394265e+02  sufficient decrease True  curvature True
+it  86  misfit 2.394265e+02  ||r||/||d|| 0.29014  alpha 1.4467e-02  |g| 1.935e+02  err vp 0.8601 vs 0.8716 rho 1.2515  ncc vp 0.5248 vs 0.4967 rho 0.3839  17068.3 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.401924e+02  sufficient decrease False  curvature True
+   wolfe trial 2: alpha 7.2333e-03  J 2.383283e+02  sufficient decrease True  curvature True
+it  87  misfit 2.383283e+02  ||r||/||d|| 0.28948  alpha 7.2333e-03  |g| 2.260e+02  err vp 0.8599 vs 0.8715 rho 1.2509  ncc vp 0.5251 vs 0.4970 rho 0.3841  17421.9 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.368855e+02  sufficient decrease True  curvature True
+it  88  misfit 2.368855e+02  ||r||/||d|| 0.28860  alpha 7.2333e-03  |g| 1.514e+02  err vp 0.8599 vs 0.8714 rho 1.2519  ncc vp 0.5251 vs 0.4971 rho 0.3841  17604.6 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.362047e+02  sufficient decrease True  curvature True
+it  89  misfit 2.362047e+02  ||r||/||d|| 0.28819  alpha 7.2333e-03  |g| 1.106e+02  err vp 0.8594 vs 0.8708 rho 1.2535  ncc vp 0.5256 vs 0.4980 rho 0.3844  17787.6 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.356218e+02  sufficient decrease True  curvature True
+it  90  misfit 2.356218e+02  ||r||/||d|| 0.28783  alpha 7.2333e-03  |g| 1.013e+02  err vp 0.8590 vs 0.8702 rho 1.2550  ncc vp 0.5263 vs 0.4991 rho 0.3849  17970.6 s
+---- timing order 6, up to iteration 90 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  7360.97 s
+  adjoint N=6: adj_extrapolation (6 fields)                  5647.56 s
+  adjoint N=6: grad_accumulate (21 terms)                    1657.92 s
+  adjoint N=6: preprocessing                                    5.67 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            10274.75 s
+  forward+save N=6: extrapolation (7 fields)                 6355.36 s
+  forward+save N=6: preprocessing                              19.09 s
+  forward+save N=6: recordings                               1966.28 s
+  forward+save N=6: store_fields                             1842.24 s
+  calls: adjoint N=6 980, forward N=6 10, forward+save N=6 980
+   wolfe trial 1: alpha 7.2333e-03  J 2.348772e+02  sufficient decrease True  curvature True
+it  91  misfit 2.348772e+02  ||r||/||d|| 0.28738  alpha 7.2333e-03  |g| 1.025e+02  err vp 0.8585 vs 0.8696 rho 1.2559  ncc vp 0.5270 vs 0.5002 rho 0.3854  18162.7 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.341527e+02  sufficient decrease True  curvature True
+it  92  misfit 2.341527e+02  ||r||/||d|| 0.28693  alpha 7.2333e-03  |g| 9.078e+01  err vp 0.8580 vs 0.8689 rho 1.2568  ncc vp 0.5277 vs 0.5013 rho 0.3859  18346.9 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.334397e+02  sufficient decrease True  curvature True
+it  93  misfit 2.334397e+02  ||r||/||d|| 0.28649  alpha 7.2333e-03  |g| 9.490e+01  err vp 0.8575 vs 0.8683 rho 1.2578  ncc vp 0.5284 vs 0.5024 rho 0.3864  18530.9 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.326833e+02  sufficient decrease True  curvature True
+it  94  misfit 2.326833e+02  ||r||/||d|| 0.28603  alpha 7.2333e-03  |g| 8.894e+01  err vp 0.8571 vs 0.8677 rho 1.2585  ncc vp 0.5291 vs 0.5035 rho 0.3869  18714.7 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.319302e+02  sufficient decrease True  curvature True
+it  95  misfit 2.319302e+02  ||r||/||d|| 0.28557  alpha 7.2333e-03  |g| 8.293e+01  err vp 0.8566 vs 0.8671 rho 1.2591  ncc vp 0.5298 vs 0.5045 rho 0.3874  18898.6 s
+---- timing order 6, up to iteration 95 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  7742.22 s
+  adjoint N=6: adj_extrapolation (6 fields)                  5940.77 s
+  adjoint N=6: grad_accumulate (21 terms)                    1743.10 s
+  adjoint N=6: preprocessing                                    5.97 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            10807.91 s
+  forward+save N=6: extrapolation (7 fields)                 6685.60 s
+  forward+save N=6: preprocessing                              19.37 s
+  forward+save N=6: recordings                               2068.55 s
+  forward+save N=6: store_fields                             1937.85 s
+  calls: adjoint N=6 1030, forward N=6 10, forward+save N=6 1030
+   wolfe trial 1: alpha 7.2333e-03  J 2.312413e+02  sufficient decrease True  curvature True
+it  96  misfit 2.312413e+02  ||r||/||d|| 0.28514  alpha 7.2333e-03  |g| 9.059e+01  err vp 0.8561 vs 0.8665 rho 1.2599  ncc vp 0.5305 vs 0.5056 rho 0.3878  19088.3 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.305352e+02  sufficient decrease True  curvature True
+it  97  misfit 2.305352e+02  ||r||/||d|| 0.28471  alpha 7.2333e-03  |g| 8.419e+01  err vp 0.8557 vs 0.8659 rho 1.2606  ncc vp 0.5312 vs 0.5066 rho 0.3883  19271.4 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.298036e+02  sufficient decrease True  curvature True
+it  98  misfit 2.298036e+02  ||r||/||d|| 0.28425  alpha 7.2333e-03  |g| 9.289e+01  err vp 0.8552 vs 0.8654 rho 1.2612  ncc vp 0.5319 vs 0.5076 rho 0.3888  19455.0 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.291253e+02  sufficient decrease True  curvature True
+it  99  misfit 2.291253e+02  ||r||/||d|| 0.28383  alpha 7.2333e-03  |g| 8.755e+01  err vp 0.8548 vs 0.8648 rho 1.2619  ncc vp 0.5326 vs 0.5086 rho 0.3893  19639.5 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.285027e+02  sufficient decrease True  curvature True
+it 100  misfit 2.285027e+02  ||r||/||d|| 0.28345  alpha 7.2333e-03  |g| 1.010e+02  err vp 0.8543 vs 0.8642 rho 1.2628  ncc vp 0.5333 vs 0.5096 rho 0.3898  19823.4 s
+---- timing order 6, up to iteration 100 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  8123.79 s
+  adjoint N=6: adj_extrapolation (6 fields)                  6233.91 s
+  adjoint N=6: grad_accumulate (21 terms)                    1828.63 s
+  adjoint N=6: preprocessing                                    6.26 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            11339.00 s
+  forward+save N=6: extrapolation (7 fields)                 7014.11 s
+  forward+save N=6: preprocessing                              19.65 s
+  forward+save N=6: recordings                               2170.34 s
+  forward+save N=6: store_fields                             2033.54 s
+  calls: adjoint N=6 1080, forward N=6 10, forward+save N=6 1080
+   wolfe trial 1: alpha 7.2333e-03  J 2.278372e+02  sufficient decrease True  curvature True
+it 101  misfit 2.278372e+02  ||r||/||d|| 0.28304  alpha 7.2333e-03  |g| 9.617e+01  err vp 0.8538 vs 0.8636 rho 1.2634  ncc vp 0.5340 vs 0.5106 rho 0.3903  20015.1 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.271878e+02  sufficient decrease True  curvature True
+it 102  misfit 2.271878e+02  ||r||/||d|| 0.28263  alpha 7.2333e-03  |g| 1.083e+02  err vp 0.8534 vs 0.8630 rho 1.2643  ncc vp 0.5347 vs 0.5116 rho 0.3907  20197.7 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.265271e+02  sufficient decrease True  curvature True
+it 103  misfit 2.265271e+02  ||r||/||d|| 0.28222  alpha 7.2333e-03  |g| 1.026e+02  err vp 0.8529 vs 0.8624 rho 1.2650  ncc vp 0.5353 vs 0.5126 rho 0.3912  20380.1 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.259258e+02  sufficient decrease True  curvature True
+it 104  misfit 2.259258e+02  ||r||/||d|| 0.28185  alpha 7.2333e-03  |g| 1.251e+02  err vp 0.8524 vs 0.8618 rho 1.2660  ncc vp 0.5360 vs 0.5136 rho 0.3917  20562.8 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.252647e+02  sufficient decrease True  curvature True
+it 105  misfit 2.252647e+02  ||r||/||d|| 0.28143  alpha 7.2333e-03  |g| 1.189e+02  err vp 0.8519 vs 0.8613 rho 1.2668  ncc vp 0.5367 vs 0.5146 rho 0.3922  20743.5 s
+---- timing order 6, up to iteration 105 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  8501.31 s
+  adjoint N=6: adj_extrapolation (6 fields)                  6523.66 s
+  adjoint N=6: grad_accumulate (21 terms)                    1913.51 s
+  adjoint N=6: preprocessing                                    6.58 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            11868.69 s
+  forward+save N=6: extrapolation (7 fields)                 7342.04 s
+  forward+save N=6: preprocessing                              20.47 s
+  forward+save N=6: recordings                               2271.35 s
+  forward+save N=6: store_fields                             2128.73 s
+  calls: adjoint N=6 1130, forward N=6 10, forward+save N=6 1130
+   wolfe trial 1: alpha 7.2333e-03  J 2.246435e+02  sufficient decrease True  curvature True
+it 106  misfit 2.246435e+02  ||r||/||d|| 0.28105  alpha 7.2333e-03  |g| 1.366e+02  err vp 0.8514 vs 0.8607 rho 1.2678  ncc vp 0.5374 vs 0.5155 rho 0.3926  20933.6 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.239779e+02  sufficient decrease True  curvature True
+it 107  misfit 2.239779e+02  ||r||/||d|| 0.28063  alpha 7.2333e-03  |g| 1.297e+02  err vp 0.8510 vs 0.8601 rho 1.2687  ncc vp 0.5381 vs 0.5165 rho 0.3931  21115.1 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.233028e+02  sufficient decrease True  curvature True
+it 108  misfit 2.233028e+02  ||r||/||d|| 0.28021  alpha 7.2333e-03  |g| 1.301e+02  err vp 0.8505 vs 0.8595 rho 1.2696  ncc vp 0.5387 vs 0.5175 rho 0.3936  21297.3 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.226145e+02  sufficient decrease True  curvature True
+it 109  misfit 2.226145e+02  ||r||/||d|| 0.27977  alpha 7.2333e-03  |g| 1.219e+02  err vp 0.8500 vs 0.8589 rho 1.2706  ncc vp 0.5394 vs 0.5184 rho 0.3940  21479.2 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.219595e+02  sufficient decrease True  curvature True
+it 110  misfit 2.219595e+02  ||r||/||d|| 0.27936  alpha 7.2333e-03  |g| 1.345e+02  err vp 0.8495 vs 0.8583 rho 1.2716  ncc vp 0.5401 vs 0.5193 rho 0.3945  21659.8 s
+---- timing order 6, up to iteration 110 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  8878.10 s
+  adjoint N=6: adj_extrapolation (6 fields)                  6812.63 s
+  adjoint N=6: grad_accumulate (21 terms)                    1998.46 s
+  adjoint N=6: preprocessing                                    6.87 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            12394.97 s
+  forward+save N=6: extrapolation (7 fields)                 7667.00 s
+  forward+save N=6: preprocessing                              21.26 s
+  forward+save N=6: recordings                               2372.07 s
+  forward+save N=6: store_fields                             2223.80 s
+  calls: adjoint N=6 1180, forward N=6 10, forward+save N=6 1180
+   wolfe trial 1: alpha 7.2333e-03  J 2.212537e+02  sufficient decrease True  curvature False
+   wolfe trial 2: alpha 1.4467e-02  J 2.206224e+02  sufficient decrease True  curvature True
+it 111  misfit 2.206224e+02  ||r||/||d|| 0.27852  alpha 1.4467e-02  |g| 1.167e+02  err vp 0.8486 vs 0.8572 rho 1.2735  ncc vp 0.5414 vs 0.5212 rho 0.3954  22030.6 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.195190e+02  sufficient decrease True  curvature True
+it 112  misfit 2.195190e+02  ||r||/||d|| 0.27782  alpha 1.4467e-02  |g| 1.808e+02  err vp 0.8476 vs 0.8561 rho 1.2756  ncc vp 0.5427 vs 0.5230 rho 0.3963  22212.2 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.183345e+02  sufficient decrease True  curvature True
+it 113  misfit 2.183345e+02  ||r||/||d|| 0.27707  alpha 1.4467e-02  |g| 1.477e+02  err vp 0.8467 vs 0.8550 rho 1.2777  ncc vp 0.5440 vs 0.5248 rho 0.3971  22395.7 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.172241e+02  sufficient decrease True  curvature True
+it 114  misfit 2.172241e+02  ||r||/||d|| 0.27636  alpha 1.4467e-02  |g| 1.601e+02  err vp 0.8458 vs 0.8539 rho 1.2798  ncc vp 0.5453 vs 0.5265 rho 0.3980  22577.0 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.161428e+02  sufficient decrease True  curvature True
+it 115  misfit 2.161428e+02  ||r||/||d|| 0.27568  alpha 1.4467e-02  |g| 1.131e+02  err vp 0.8448 vs 0.8528 rho 1.2819  ncc vp 0.5465 vs 0.5282 rho 0.3989  22758.2 s
+---- timing order 6, up to iteration 115 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  9331.83 s
+  adjoint N=6: adj_extrapolation (6 fields)                  7160.69 s
+  adjoint N=6: grad_accumulate (21 terms)                    2100.67 s
+  adjoint N=6: preprocessing                                    7.22 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            13024.77 s
+  forward+save N=6: extrapolation (7 fields)                 8056.53 s
+  forward+save N=6: preprocessing                              21.59 s
+  forward+save N=6: recordings                               2492.36 s
+  forward+save N=6: store_fields                             2337.76 s
+  calls: adjoint N=6 1240, forward N=6 10, forward+save N=6 1240
+   wolfe trial 1: alpha 1.4467e-02  J 2.151573e+02  sufficient decrease True  curvature True
+it 116  misfit 2.151573e+02  ||r||/||d|| 0.27505  alpha 1.4467e-02  |g| 1.208e+02  err vp 0.8439 vs 0.8517 rho 1.2839  ncc vp 0.5478 vs 0.5299 rho 0.3998  22947.1 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.142802e+02  sufficient decrease True  curvature True
+it 117  misfit 2.142802e+02  ||r||/||d|| 0.27449  alpha 1.4467e-02  |g| 1.741e+02  err vp 0.8429 vs 0.8506 rho 1.2852  ncc vp 0.5492 vs 0.5316 rho 0.4008  23128.3 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.140641e+02  sufficient decrease True  curvature True
+it 118  misfit 2.140641e+02  ||r||/||d|| 0.27435  alpha 1.4467e-02  |g| 4.017e+02  err vp 0.8422 vs 0.8501 rho 1.2838  ncc vp 0.5504 vs 0.5327 rho 0.4017  23309.8 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.128484e+02  sufficient decrease True  curvature True
+it 119  misfit 2.128484e+02  ||r||/||d|| 0.27357  alpha 1.4467e-02  |g| 2.440e+02  err vp 0.8432 vs 0.8511 rho 1.2820  ncc vp 0.5491 vs 0.5311 rho 0.4008  23491.4 s
+   wolfe trial 1: alpha 1.4467e-02  J 2.199577e+02  sufficient decrease False  curvature True
+   wolfe trial 2: alpha 7.2333e-03  J 2.133028e+02  sufficient decrease False  curvature True
+   wolfe trial 3: alpha 3.6166e-03  J 2.122974e+02  sufficient decrease True  curvature True
+it 120  misfit 2.122974e+02  ||r||/||d|| 0.27321  alpha 3.6166e-03  |g| 1.725e+02  err vp 0.8431 vs 0.8511 rho 1.2817  ncc vp 0.5492 vs 0.5311 rho 0.4009  24034.4 s
+---- timing order 6, up to iteration 120 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                  9858.96 s
+  adjoint N=6: adj_extrapolation (6 fields)                  7564.77 s
+  adjoint N=6: grad_accumulate (21 terms)                    2219.73 s
+  adjoint N=6: preprocessing                                    7.62 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            13759.50 s
+  forward+save N=6: extrapolation (7 fields)                 8510.86 s
+  forward+save N=6: preprocessing                              21.97 s
+  forward+save N=6: recordings                               2632.85 s
+  forward+save N=6: store_fields                             2470.70 s
+  calls: adjoint N=6 1310, forward N=6 10, forward+save N=6 1310
+   wolfe trial 1: alpha 3.6166e-03  J 2.118167e+02  sufficient decrease True  curvature True
+it 121  misfit 2.118167e+02  ||r||/||d|| 0.27290  alpha 3.6166e-03  |g| 8.515e+01  err vp 0.8429 vs 0.8508 rho 1.2822  ncc vp 0.5495 vs 0.5316 rho 0.4011  24224.7 s
+   wolfe trial 1: alpha 3.6166e-03  J 2.115497e+02  sufficient decrease True  curvature True
+it 122  misfit 2.115497e+02  ||r||/||d|| 0.27273  alpha 3.6166e-03  |g| 7.838e+01  err vp 0.8426 vs 0.8505 rho 1.2828  ncc vp 0.5498 vs 0.5320 rho 0.4013  24407.0 s
+   wolfe trial 1: alpha 3.6166e-03  J 2.113030e+02  sufficient decrease True  curvature True
+it 123  misfit 2.113030e+02  ||r||/||d|| 0.27257  alpha 3.6166e-03  |g| 8.067e+01  err vp 0.8424 vs 0.8502 rho 1.2835  ncc vp 0.5501 vs 0.5325 rho 0.4015  24588.4 s
+   wolfe trial 1: alpha 3.6166e-03  J 2.110408e+02  sufficient decrease True  curvature False
+   wolfe trial 2: alpha 7.2333e-03  J 2.108068e+02  sufficient decrease True  curvature True
+it 124  misfit 2.108068e+02  ||r||/||d|| 0.27225  alpha 7.2333e-03  |g| 8.696e+01  err vp 0.8419 vs 0.8496 rho 1.2846  ncc vp 0.5508 vs 0.5333 rho 0.4019  24951.1 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.103186e+02  sufficient decrease True  curvature True
+it 125  misfit 2.103186e+02  ||r||/||d|| 0.27194  alpha 7.2333e-03  |g| 8.993e+01  err vp 0.8415 vs 0.8491 rho 1.2857  ncc vp 0.5514 vs 0.5342 rho 0.4023  25133.4 s
+---- timing order 6, up to iteration 125 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                 10310.55 s
+  adjoint N=6: adj_extrapolation (6 fields)                  7911.06 s
+  adjoint N=6: grad_accumulate (21 terms)                    2321.56 s
+  adjoint N=6: preprocessing                                    7.99 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            14391.22 s
+  forward+save N=6: extrapolation (7 fields)                 8901.26 s
+  forward+save N=6: preprocessing                              22.30 s
+  forward+save N=6: recordings                               2753.97 s
+  forward+save N=6: store_fields                             2584.90 s
+  calls: adjoint N=6 1370, forward N=6 10, forward+save N=6 1370
+   wolfe trial 1: alpha 7.2333e-03  J 2.098593e+02  sufficient decrease True  curvature True
+it 126  misfit 2.098593e+02  ||r||/||d|| 0.27164  alpha 7.2333e-03  |g| 9.087e+01  err vp 0.8410 vs 0.8485 rho 1.2868  ncc vp 0.5520 vs 0.5351 rho 0.4027  25324.0 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.094184e+02  sufficient decrease True  curvature True
+it 127  misfit 2.094184e+02  ||r||/||d|| 0.27135  alpha 7.2333e-03  |g| 1.116e+02  err vp 0.8405 vs 0.8480 rho 1.2879  ncc vp 0.5526 vs 0.5359 rho 0.4031  25506.2 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.089679e+02  sufficient decrease True  curvature True
+it 128  misfit 2.089679e+02  ||r||/||d|| 0.27106  alpha 7.2333e-03  |g| 1.052e+02  err vp 0.8400 vs 0.8474 rho 1.2889  ncc vp 0.5533 vs 0.5368 rho 0.4035  25688.2 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.085389e+02  sufficient decrease True  curvature True
+it 129  misfit 2.085389e+02  ||r||/||d|| 0.27078  alpha 7.2333e-03  |g| 1.300e+02  err vp 0.8395 vs 0.8468 rho 1.2902  ncc vp 0.5539 vs 0.5377 rho 0.4039  25870.7 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.080541e+02  sufficient decrease True  curvature True
+it 130  misfit 2.080541e+02  ||r||/||d|| 0.27047  alpha 7.2333e-03  |g| 1.199e+02  err vp 0.8390 vs 0.8462 rho 1.2913  ncc vp 0.5546 vs 0.5386 rho 0.4044  26053.5 s
+---- timing order 6, up to iteration 130 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                 10687.72 s
+  adjoint N=6: adj_extrapolation (6 fields)                  8200.40 s
+  adjoint N=6: grad_accumulate (21 terms)                    2406.53 s
+  adjoint N=6: preprocessing                                    8.30 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            14917.84 s
+  forward+save N=6: extrapolation (7 fields)                 9226.84 s
+  forward+save N=6: preprocessing                              22.57 s
+  forward+save N=6: recordings                               2854.74 s
+  forward+save N=6: store_fields                             2680.16 s
+  calls: adjoint N=6 1420, forward N=6 10, forward+save N=6 1420
+   wolfe trial 1: alpha 7.2333e-03  J 2.076233e+02  sufficient decrease True  curvature True
+it 131  misfit 2.076233e+02  ||r||/||d|| 0.27019  alpha 7.2333e-03  |g| 1.671e+02  err vp 0.8385 vs 0.8457 rho 1.2924  ncc vp 0.5552 vs 0.5395 rho 0.4048  26245.8 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.071203e+02  sufficient decrease True  curvature True
+it 132  misfit 2.071203e+02  ||r||/||d|| 0.26986  alpha 7.2333e-03  |g| 1.425e+02  err vp 0.8380 vs 0.8451 rho 1.2935  ncc vp 0.5559 vs 0.5404 rho 0.4052  26427.8 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.065056e+02  sufficient decrease True  curvature True
+it 133  misfit 2.065056e+02  ||r||/||d|| 0.26946  alpha 7.2333e-03  |g| 1.169e+02  err vp 0.8374 vs 0.8444 rho 1.2946  ncc vp 0.5566 vs 0.5414 rho 0.4057  26610.3 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.059337e+02  sufficient decrease True  curvature True
+it 134  misfit 2.059337e+02  ||r||/||d|| 0.26909  alpha 7.2333e-03  |g| 9.756e+01  err vp 0.8369 vs 0.8438 rho 1.2957  ncc vp 0.5574 vs 0.5423 rho 0.4062  26792.2 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.052967e+02  sufficient decrease True  curvature True
+it 135  misfit 2.052967e+02  ||r||/||d|| 0.26867  alpha 7.2333e-03  |g| 7.852e+01  err vp 0.8363 vs 0.8432 rho 1.2968  ncc vp 0.5581 vs 0.5433 rho 0.4066  26974.3 s
+---- timing order 6, up to iteration 135 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                 11064.93 s
+  adjoint N=6: adj_extrapolation (6 fields)                  8489.92 s
+  adjoint N=6: grad_accumulate (21 terms)                    2491.36 s
+  adjoint N=6: preprocessing                                    8.59 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            15444.10 s
+  forward+save N=6: extrapolation (7 fields)                 9552.26 s
+  forward+save N=6: preprocessing                              22.85 s
+  forward+save N=6: recordings                               2955.04 s
+  forward+save N=6: store_fields                             2775.68 s
+  calls: adjoint N=6 1470, forward N=6 10, forward+save N=6 1470
+   wolfe trial 1: alpha 7.2333e-03  J 2.046839e+02  sufficient decrease True  curvature True
+it 136  misfit 2.046839e+02  ||r||/||d|| 0.26827  alpha 7.2333e-03  |g| 9.857e+01  err vp 0.8358 vs 0.8426 rho 1.2979  ncc vp 0.5588 vs 0.5442 rho 0.4071  27163.9 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.040585e+02  sufficient decrease True  curvature True
+it 137  misfit 2.040585e+02  ||r||/||d|| 0.26786  alpha 7.2333e-03  |g| 8.588e+01  err vp 0.8353 vs 0.8420 rho 1.2989  ncc vp 0.5596 vs 0.5451 rho 0.4076  27341.4 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.034572e+02  sufficient decrease True  curvature True
+it 138  misfit 2.034572e+02  ||r||/||d|| 0.26746  alpha 7.2333e-03  |g| 1.082e+02  err vp 0.8347 vs 0.8414 rho 1.2998  ncc vp 0.5603 vs 0.5460 rho 0.4081  27518.3 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.028817e+02  sufficient decrease True  curvature True
+it 139  misfit 2.028817e+02  ||r||/||d|| 0.26709  alpha 7.2333e-03  |g| 1.204e+02  err vp 0.8342 vs 0.8408 rho 1.3007  ncc vp 0.5610 vs 0.5469 rho 0.4086  27695.6 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.023256e+02  sufficient decrease True  curvature True
+it 140  misfit 2.023256e+02  ||r||/||d|| 0.26672  alpha 7.2333e-03  |g| 1.160e+02  err vp 0.8338 vs 0.8404 rho 1.3012  ncc vp 0.5617 vs 0.5477 rho 0.4090  27872.9 s
+---- timing order 6, up to iteration 140 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                 11434.53 s
+  adjoint N=6: adj_extrapolation (6 fields)                  8772.82 s
+  adjoint N=6: grad_accumulate (21 terms)                    2575.26 s
+  adjoint N=6: preprocessing                                    8.87 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            15959.08 s
+  forward+save N=6: extrapolation (7 fields)                 9871.56 s
+  forward+save N=6: preprocessing                              23.11 s
+  forward+save N=6: recordings                               3052.94 s
+  forward+save N=6: store_fields                             2868.58 s
+  calls: adjoint N=6 1520, forward N=6 10, forward+save N=6 1520
+   wolfe trial 1: alpha 7.2333e-03  J 2.018128e+02  sufficient decrease True  curvature True
+it 141  misfit 2.018128e+02  ||r||/||d|| 0.26638  alpha 7.2333e-03  |g| 1.595e+02  err vp 0.8335 vs 0.8401 rho 1.3013  ncc vp 0.5621 vs 0.5481 rho 0.4093  28057.9 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.011810e+02  sufficient decrease True  curvature True
+it 142  misfit 2.011810e+02  ||r||/||d|| 0.26596  alpha 7.2333e-03  |g| 1.677e+02  err vp 0.8334 vs 0.8399 rho 1.3012  ncc vp 0.5623 vs 0.5483 rho 0.4095  28234.9 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.005980e+02  sufficient decrease True  curvature True
+it 143  misfit 2.005980e+02  ||r||/||d|| 0.26558  alpha 7.2333e-03  |g| 2.107e+02  err vp 0.8334 vs 0.8399 rho 1.3019  ncc vp 0.5622 vs 0.5483 rho 0.4093  28412.0 s
+   wolfe trial 1: alpha 7.2333e-03  J 2.000726e+02  sufficient decrease True  curvature True
+it 144  misfit 2.000726e+02  ||r||/||d|| 0.26523  alpha 7.2333e-03  |g| 1.323e+02  err vp 0.8331 vs 0.8395 rho 1.3033  ncc vp 0.5626 vs 0.5489 rho 0.4096  28589.6 s
+   wolfe trial 1: alpha 7.2333e-03  J 1.998160e+02  sufficient decrease True  curvature True
+it 145  misfit 1.998160e+02  ||r||/||d|| 0.26506  alpha 7.2333e-03  |g| 1.170e+02  err vp 0.8326 vs 0.8389 rho 1.3049  ncc vp 0.5631 vs 0.5497 rho 0.4099  28766.9 s
+---- timing order 6, up to iteration 145 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                 11802.47 s
+  adjoint N=6: adj_extrapolation (6 fields)                  9054.79 s
+  adjoint N=6: grad_accumulate (21 terms)                    2658.46 s
+  adjoint N=6: preprocessing                                    9.16 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            16470.99 s
+  forward+save N=6: extrapolation (7 fields)                10189.18 s
+  forward+save N=6: preprocessing                              23.37 s
+  forward+save N=6: recordings                               3150.18 s
+  forward+save N=6: store_fields                             2960.76 s
+  calls: adjoint N=6 1570, forward N=6 10, forward+save N=6 1570
+   wolfe trial 1: alpha 7.2333e-03  J 1.995131e+02  sufficient decrease True  curvature True
+it 146  misfit 1.995131e+02  ||r||/||d|| 0.26486  alpha 7.2333e-03  |g| 1.064e+02  err vp 0.8321 vs 0.8384 rho 1.3065  ncc vp 0.5637 vs 0.5505 rho 0.4102  28950.4 s
+   wolfe trial 1: alpha 7.2333e-03  J 1.991562e+02  sufficient decrease True  curvature True
+it 147  misfit 1.991562e+02  ||r||/||d|| 0.26462  alpha 7.2333e-03  |g| 1.040e+02  err vp 0.8316 vs 0.8378 rho 1.3080  ncc vp 0.5643 vs 0.5514 rho 0.4106  29127.6 s
+   wolfe trial 1: alpha 7.2333e-03  J 1.987887e+02  sufficient decrease True  curvature True
+it 148  misfit 1.987887e+02  ||r||/||d|| 0.26438  alpha 7.2333e-03  |g| 9.231e+01  err vp 0.8311 vs 0.8372 rho 1.3095  ncc vp 0.5649 vs 0.5522 rho 0.4109  29305.8 s
+   wolfe trial 1: alpha 7.2333e-03  J 1.983644e+02  sufficient decrease True  curvature True
+it 149  misfit 1.983644e+02  ||r||/||d|| 0.26410  alpha 7.2333e-03  |g| 1.093e+02  err vp 0.8306 vs 0.8366 rho 1.3110  ncc vp 0.5656 vs 0.5531 rho 0.4113  29483.9 s
+   wolfe trial 1: alpha 7.2333e-03  J 1.979162e+02  sufficient decrease True  curvature True
+it 150  misfit 1.979162e+02  ||r||/||d|| 0.26380  alpha 7.2333e-03  |g| 9.054e+01  err vp 0.8301 vs 0.8360 rho 1.3124  ncc vp 0.5663 vs 0.5540 rho 0.4117  29662.3 s
+---- timing order 6, up to iteration 150 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                 12172.82 s
+  adjoint N=6: adj_extrapolation (6 fields)                  9338.77 s
+  adjoint N=6: grad_accumulate (21 terms)                    2742.03 s
+  adjoint N=6: preprocessing                                    9.46 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            16983.58 s
+  forward+save N=6: extrapolation (7 fields)                10507.61 s
+  forward+save N=6: preprocessing                              23.65 s
+  forward+save N=6: recordings                               3247.23 s
+  forward+save N=6: store_fields                             3052.97 s
+  calls: adjoint N=6 1620, forward N=6 10, forward+save N=6 1620
+   wolfe trial 1: alpha 7.2333e-03  J 1.974457e+02  sufficient decrease True  curvature True
+it 151  misfit 1.974457e+02  ||r||/||d|| 0.26348  alpha 7.2333e-03  |g| 1.056e+02  err vp 0.8295 vs 0.8354 rho 1.3138  ncc vp 0.5670 vs 0.5549 rho 0.4121  29848.0 s
+   wolfe trial 1: alpha 7.2333e-03  J 1.969889e+02  sufficient decrease True  curvature True
+it 152  misfit 1.969889e+02  ||r||/||d|| 0.26318  alpha 7.2333e-03  |g| 9.613e+01  err vp 0.8290 vs 0.8348 rho 1.3150  ncc vp 0.5676 vs 0.5558 rho 0.4125  30025.5 s
+   wolfe trial 1: alpha 7.2333e-03  J 1.965287e+02  sufficient decrease True  curvature True
+it 153  misfit 1.965287e+02  ||r||/||d|| 0.26287  alpha 7.2333e-03  |g| 9.383e+01  err vp 0.8285 vs 0.8342 rho 1.3160  ncc vp 0.5683 vs 0.5566 rho 0.4129  30202.4 s
+   wolfe trial 1: alpha 7.2333e-03  J 1.961075e+02  sufficient decrease True  curvature True
+it 154  misfit 1.961075e+02  ||r||/||d|| 0.26259  alpha 7.2333e-03  |g| 1.151e+02  err vp 0.8280 vs 0.8337 rho 1.3168  ncc vp 0.5689 vs 0.5574 rho 0.4133  30380.0 s
+   wolfe trial 1: alpha 7.2333e-03  J 1.956593e+02  sufficient decrease True  curvature True
+it 155  misfit 1.956593e+02  ||r||/||d|| 0.26229  alpha 7.2333e-03  |g| 9.920e+01  err vp 0.8276 vs 0.8332 rho 1.3172  ncc vp 0.5695 vs 0.5581 rho 0.4137  30556.9 s
+---- timing order 6, up to iteration 155 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                 12541.88 s
+  adjoint N=6: adj_extrapolation (6 fields)                  9621.64 s
+  adjoint N=6: grad_accumulate (21 terms)                    2825.47 s
+  adjoint N=6: preprocessing                                    9.74 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            17495.16 s
+  forward+save N=6: extrapolation (7 fields)                10826.23 s
+  forward+save N=6: preprocessing                              23.91 s
+  forward+save N=6: recordings                               3343.55 s
+  forward+save N=6: store_fields                             3144.75 s
+  calls: adjoint N=6 1670, forward N=6 10, forward+save N=6 1670
+   wolfe trial 1: alpha 7.2333e-03  J 1.952522e+02  sufficient decrease True  curvature True
+it 156  misfit 1.952522e+02  ||r||/||d|| 0.26202  alpha 7.2333e-03  |g| 1.462e+02  err vp 0.8272 vs 0.8328 rho 1.3174  ncc vp 0.5702 vs 0.5588 rho 0.4140  30742.0 s
+   wolfe trial 1: alpha 7.2333e-03  J 1.947222e+02  sufficient decrease True  curvature True
+it 157  misfit 1.947222e+02  ||r||/||d|| 0.26166  alpha 7.2333e-03  |g| 1.331e+02  err vp 0.8268 vs 0.8324 rho 1.3166  ncc vp 0.5708 vs 0.5595 rho 0.4145  30920.4 s
+   wolfe trial 1: alpha 7.2333e-03  J 1.942519e+02  sufficient decrease True  curvature True
+it 158  misfit 1.942519e+02  ||r||/||d|| 0.26134  alpha 7.2333e-03  |g| 2.619e+02  err vp 0.8268 vs 0.8324 rho 1.3148  ncc vp 0.5710 vs 0.5596 rho 0.4147  31098.0 s
+   wolfe trial 1: alpha 7.2333e-03  J 1.936278e+02  sufficient decrease True  curvature True
+it 159  misfit 1.936278e+02  ||r||/||d|| 0.26092  alpha 7.2333e-03  |g| 2.415e+02  err vp 0.8272 vs 0.8329 rho 1.3138  ncc vp 0.5705 vs 0.5589 rho 0.4144  31276.1 s
+   wolfe trial 1: alpha 7.2333e-03  J 1.932535e+02  sufficient decrease True  curvature True
+it 160  misfit 1.932535e+02  ||r||/||d|| 0.26067  alpha 7.2333e-03  |g| 1.176e+02  err vp 0.8268 vs 0.8324 rho 1.3160  ncc vp 0.5709 vs 0.5596 rho 0.4146  31453.8 s
+---- timing order 6, up to iteration 160 (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                 12911.71 s
+  adjoint N=6: adj_extrapolation (6 fields)                  9905.03 s
+  adjoint N=6: grad_accumulate (21 terms)                    2909.13 s
+  adjoint N=6: preprocessing                                   10.02 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            18009.12 s
+  forward+save N=6: extrapolation (7 fields)                11145.87 s
+  forward+save N=6: preprocessing                              24.18 s
+  forward+save N=6: recordings                               3440.75 s
+  forward+save N=6: store_fields                             3236.98 s
+  calls: adjoint N=6 1720, forward N=6 10, forward+save N=6 1720
+---- timing order 6, whole run (CUDA events per key function, summed over shots) ----
+  adjoint N=6: TOTAL (wall)                                 12911.71 s
+  adjoint N=6: adj_extrapolation (6 fields)                  9905.03 s
+  adjoint N=6: grad_accumulate (21 terms)                    2909.13 s
+  adjoint N=6: preprocessing                                   10.02 s
+  forward N=6: TOTAL (wall)                                    83.86 s
+  forward N=6: extrapolation (7 fields)                        63.74 s
+  forward N=6: preprocessing                                    0.05 s
+  forward N=6: recordings                                      19.42 s
+  forward+save N=6: TOTAL (wall)                            18009.12 s
+  forward+save N=6: extrapolation (7 fields)                11145.87 s
+  forward+save N=6: preprocessing                              24.18 s
+  forward+save N=6: recordings                               3440.75 s
+  forward+save N=6: store_fields                             3236.98 s
+  calls: adjoint N=6 1720, forward N=6 10, forward+save N=6 1720
+stop: max_iter  iterations 160  time 31473.6 s

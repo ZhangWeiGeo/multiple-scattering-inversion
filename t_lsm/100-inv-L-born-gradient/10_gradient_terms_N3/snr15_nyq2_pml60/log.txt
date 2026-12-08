@@ -1,0 +1,21 @@
+
+=== 10_gradient_terms_N3  2026-11-25 11:20:49  args=['snr=15', 'pml=60', 'nyq=2'] ===
+run folder snr15_nyq2_pml60; model tag _thick100m_t4s_pert15_up5_sx12_ns10x25_pml60 (thickness 5 cells, SNR 15 dB, lt 2001, C-PML 60, noise wavelet, contrast 0.15, shift up 5 cells, 10 shots from cell 12 every 25); order N = 3; wavefield sampling nyq = [2]
+L model 101x251 dx=20.0; perturbation thickness 5 cells = 100 m, 15 %, reflector rows 83-87, bars rows 35-74 (shift up 5); background vp 3000.0 vs 2000.0 rho 2000.0; PML 60; FD 12 l1b; dt/dt_CFL(vp max 3450)=0.679
+Ricker 10.0 Hz dt=0.002 lt=2001; 10 shots sx=[12, 37, 62, 87, 112, 137, 162, 187, 212, 237] z=0; 251 receivers z=0 (ux,uz); noise 15.0 dB wavelet; nyquist_ns=9; taper zero 25 + ramp 4 rows
+cache: ./t_lsm/01-mod-L-model/10_L_model_data_thick100m_t4s_pert15_up5_sx12_ns10x25_pml60
+observed data read from ./t_lsm/01-mod-L-model/10_L_model_data_thick100m_t4s_pert15_up5_sx12_ns10x25_pml60/observed_data.npz
+||d_clean||=1.9768e+02  ||noise||=3.5154e+01  SNR=15.00 dB  noise level ||n||/||d_obs||=0.1751
+r_init read from ./t_lsm/01-mod-L-model/10_L_model_data_thick100m_t4s_pert15_up5_sx12_ns10x25_pml60/r_init.npz (alpha0=1.4028e-04, errors vp/vs/rho=[0.9593, 0.9949, 0.9601])
+
+nyq=2: ||r||/||d_obs||=0.66812  7 propagations/shot  gradient time 50.0 s
+  vp: ||total||=6.3230e+03  check ||sum(terms)-total||/||total||=1.02e-07  cos(-total,true)=+0.061
+  vs: ||total||=5.2077e+03  check ||sum(terms)-total||/||total||=1.08e-07  cos(-total,true)=+0.134
+  rho: ||total||=3.3065e+03  check ||sum(terms)-total||/||total||=1.09e-07  cos(-total,true)=+0.381
+  U0V0 single scattering          vp: |term|/|g|=0.9902 cos(-term,true)=+0.057 cos(term,g)=+0.983  vs: |term|/|g|=0.9902 cos(-term,true)=+0.119 cos(term,g)=+0.986  rho: |term|/|g|=1.0022 cos(-term,true)=+0.389 cos(term,g)=+0.995
+  U1V0 source side                vp: |term|/|g|=0.0876 cos(-term,true)=+0.041 cos(term,g)=+0.192  vs: |term|/|g|=0.1098 cos(-term,true)=+0.011 cos(term,g)=+0.194  rho: |term|/|g|=0.0552 cos(-term,true)=-0.007 cos(term,g)=+0.090
+  U0V1 receiver side              vp: |term|/|g|=0.1095 cos(-term,true)=-0.012 cos(term,g)=+0.195  vs: |term|/|g|=0.0931 cos(-term,true)=+0.190 cos(term,g)=+0.158  rho: |term|/|g|=0.0471 cos(-term,true)=-0.138 cos(term,g)=+0.078
+  U2V0 source side, 2 events      vp: |term|/|g|=0.0098 cos(-term,true)=+0.047 cos(term,g)=-0.391  vs: |term|/|g|=0.0095 cos(-term,true)=-0.126 cos(term,g)=-0.408  rho: |term|/|g|=0.0115 cos(-term,true)=-0.113 cos(term,g)=-0.181
+  U1V1 source + receiver          vp: |term|/|g|=0.0088 cos(-term,true)=+0.087 cos(term,g)=-0.374  vs: |term|/|g|=0.0095 cos(-term,true)=+0.019 cos(term,g)=-0.333  rho: |term|/|g|=0.0148 cos(-term,true)=+0.052 cos(term,g)=-0.107
+  U0V2 receiver side, 2 events    vp: |term|/|g|=0.0116 cos(-term,true)=+0.077 cos(term,g)=-0.366  vs: |term|/|g|=0.0100 cos(-term,true)=-0.122 cos(term,g)=-0.535  rho: |term|/|g|=0.0109 cos(-term,true)=-0.116 cos(term,g)=-0.215
+Total time: 81.8 s

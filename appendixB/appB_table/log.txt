@@ -1,0 +1,12 @@
+h/lam=0.5 vp h=  150 m crit+=+0.299 crit-=-0.440 rho(K)@15%=0.470
+h/lam=0.5 vs h=  100 m crit+=+0.300 crit-=-0.443 rho(K)@15%=0.468
+h/lam=1.0 vp h=  300 m crit+=+0.231 crit-=-0.303 rho(K)@15%=0.627
+h/lam=1.0 vs h=  200 m crit+=+0.231 crit-=-0.304 rho(K)@15%=0.626
+h/lam=1.5 vp h=  450 m crit+=+0.190 crit-=-0.236 rho(K)@15%=0.776
+h/lam=1.5 vs h=  300 m crit+=+0.190 crit-=-0.236 rho(K)@15%=0.775
+h/lam=2.0 vp h=  600 m crit+=+0.163 crit-=-0.195 rho(K)@15%=0.917
+h/lam=2.0 vs h=  400 m crit+=+0.162 crit-=-0.195 rho(K)@15%=0.918
+h/lam=2.5 vp h=  750 m crit+=+0.143 crit-=-0.167 rho(K)@15%=1.054
+h/lam=2.5 vs h=  500 m crit+=+0.143 crit-=-0.167 rho(K)@15%=1.055
+h/lam=3.0 vp h=  900 m crit+=+0.128 crit-=-0.147 rho(K)@15%=1.186
+h/lam=3.0 vs h=  600 m crit+=+0.128 crit-=-0.146 rho(K)@15%=1.188

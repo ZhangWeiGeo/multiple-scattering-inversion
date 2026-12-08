@@ -1,0 +1,282 @@
+
+=== 10_lsm_BP_born_order  2026-11-25 00:05:32  args=['5', 'noise=wavelet']  step=wolfe ===
+run folder wavelet: model tag _snr15dB_pert20_bot5_sig8_pml60_dmask (background sigma 8 cells, max perturbation 0.2, bottom layer 5 cells up, SNR 15 dB (wavelet noise), C-PML 60, record 4 s, direct-wave mask on), nyquist_ns 2, H0 identity
+BP model 171x501 dx=20.0 (751 -> 501 columns, 10 rows padded, bottom layer up 5 cells); background Gaussian sigma 8.0 (vp, vs), 8.0 (rho); perturbation scale 0.4514 -> max |r| vp 0.200 vs 0.200 rho 0.049; vp 1905-4860 m/s
+Ricker 10.0 Hz dt=1.60 ms (0.8 CFL, vmax 4860) lt=2501 (4.0 s); 10 shots sx=[25, 75, 125, 175, 225, 275, 325, 375, 425, 475] z=0; 501 receivers z=0 (ux,uz); noise 15.0 dB wavelet; PML 60; nyquist_ns=11; taper zero 13 + ramp 3 rows
+cache: ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60
+observed data computed (38.4 s), source scale 7.5973e+02 -> ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60/observed_data.npz
+||d_clean||=1.4189e+02  ||noise||=2.5232e+01  SNR=15.00 dB  noise level ||n||/||d_obs||=0.1751
+direct-wave mask D (Elastic-3D data_mask): v_surf 2001 m/s, t0 120.0 ms, zero up to t_d + 120 ms, cosine taper 100 ms; on d_clean (before the noise), d_pred and the residual
+  kept energy ||D d_clean||/||d_clean|| ux 0.4158  uz 0.6789
+  noise added AFTER the cut (same seed-2026 noise x 0.5234, not muted): ||D d_clean||=7.4266e+01  ||n||=1.3207e+01  SNR=15.00 dB  noise level ||n||/||d_obs||=0.1751
+nyquist_ns override: 11 -> 2 (gradient wavefields stored every 2 steps); r_init from the cache (same start as the default runs)
+r_init (first linearized iteration): alpha0=4.4078e-04  ||r||/||d||=0.87860  errors vp/vs/rho=[0.9953, 0.9994, 0.9977]  (57.7 s) -> ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60/r_init_dmask.npz
+---- parameters ----
+  model grid nz x nx             : 171 x 501, dx = dz = 20.0 m, 3.42 km x 10.02 km
+  padded grid (C-PML)            : [291, 621], PML 60 cells each side
+  background vp0 / vs0 / rho0    : 1910-4746 m/s / 1273-3164 m/s / 2049-2569 kg/m3
+  true vp / vs / rho             : 1905-4860 / 1270-3240 / 2048-2586
+  max |relative perturbation|    : vp 20.0 % / vs 20.0 % / rho 4.9 %
+  time                           : dt = 1.600 ms, lt = 2501, record 4.00 s, dt / dt_CFL = 0.765
+  wavelet                        : Ricker f0 = 10.0 Hz, delay 75 samples (120 ms), f_max (2.5 f0) = 25.0 Hz, source scale 7.5973e+02
+  sources                        : 10 explosive (txx + tzz) at z = 0, x = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5] km
+  receivers                      : 501 (ux, uz) at z = 0, x = 0 - 10.00 km every 20 m
+  FD stencil                     : SE-FD-12 (L1b), 2nd-order leapfrog, beta = 7.7404, k_max = 0.623 pi; S-wave points per wavelength at f_max: 2.55, P: 3.82
+  PML                            : C-PML 60 cells, R = 1e-5, N = 2, alpha_max = pi f0
+  noise                          : band-limited Gaussian (source spectrum), seed 2026, SNR = 15.0 dB, noise level ||n||/||d_obs|| = 0.1751
+  gradient taper                 : rows 0-12 zero, cosine ramp rows 13-15; no preconditioner
+  gradient sampling              : every 2 steps (3.2 ms, Nyquist of 156.2 Hz)
+  inversion variables            : r = (dvp/vp0, dvs/vs0, drho/rho0), first-order map to (dlambda, dmu, drho)
+  starting model                 : first linearized iteration (steepest descent from 0, exact step), the same for all orders
+  cache (data, r_init)           : ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60
+  orders of this job             : [5]
+  direct-wave mask D             : ON: v_mute 2001 m/s, zero up to t_d + 0.120 s, taper 0.100 s; on d_clean (then 15 dB noise), d_pred, residual
+  step-length method of this job : wolfe: weak Wolfe line search (c1 0.0001, c2 0.9, at most 10 trials, bisection / doubling), initial step = previous accepted step (iteration 1: Pica secant estimate)
+  optimizer (every order)        : L-BFGS, memory 40, eps 1e-10, direction scaled to max|p| = max|r|; initial Hessian: identity (no preconditioner); safeguard: memory cleared and one retry along -g / H0, then stop; no uphill step accepted
+  stop                           : ||r|| <= ||n|| (data SNR 15 dB) or 160 iterations
+  saved per order                : history.json (every iteration), models_snapshots.npz (every 5), restart.npz (every iteration), figures (convergence, step length, model error, middle shot every 5; models every 10)
+--------------------
+
+=== 10_lsm_BP_born_order  2026-11-25 00:08:26  args=['6', 'noise=wavelet']  step=wolfe ===
+run folder wavelet: model tag _snr15dB_pert20_bot5_sig8_pml60_dmask (background sigma 8 cells, max perturbation 0.2, bottom layer 5 cells up, SNR 15 dB (wavelet noise), C-PML 60, record 4 s, direct-wave mask on), nyquist_ns 2, H0 identity
+BP model 171x501 dx=20.0 (751 -> 501 columns, 10 rows padded, bottom layer up 5 cells); background Gaussian sigma 8.0 (vp, vs), 8.0 (rho); perturbation scale 0.4514 -> max |r| vp 0.200 vs 0.200 rho 0.049; vp 1905-4860 m/s
+Ricker 10.0 Hz dt=1.60 ms (0.8 CFL, vmax 4860) lt=2501 (4.0 s); 10 shots sx=[25, 75, 125, 175, 225, 275, 325, 375, 425, 475] z=0; 501 receivers z=0 (ux,uz); noise 15.0 dB wavelet; PML 60; nyquist_ns=11; taper zero 13 + ramp 3 rows
+cache: ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60
+observed data read from ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60/observed_data.npz
+||d_clean||=1.4189e+02  ||noise||=2.5232e+01  SNR=15.00 dB  noise level ||n||/||d_obs||=0.1751
+direct-wave mask D (Elastic-3D data_mask): v_surf 2001 m/s, t0 120.0 ms, zero up to t_d + 120 ms, cosine taper 100 ms; on d_clean (before the noise), d_pred and the residual
+  kept energy ||D d_clean||/||d_clean|| ux 0.4158  uz 0.6789
+  noise added AFTER the cut (same seed-2026 noise x 0.5234, not muted): ||D d_clean||=7.4266e+01  ||n||=1.3207e+01  SNR=15.00 dB  noise level ||n||/||d_obs||=0.1751
+nyquist_ns override: 11 -> 2 (gradient wavefields stored every 2 steps); r_init from the cache (same start as the default runs)
+r_init read from ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60/r_init_dmask.npz (alpha0=4.4078e-04, errors vp/vs/rho=[0.9953, 0.9994, 0.9977])
+---- parameters ----
+  model grid nz x nx             : 171 x 501, dx = dz = 20.0 m, 3.42 km x 10.02 km
+  padded grid (C-PML)            : [291, 621], PML 60 cells each side
+  background vp0 / vs0 / rho0    : 1910-4746 m/s / 1273-3164 m/s / 2049-2569 kg/m3
+  true vp / vs / rho             : 1905-4860 / 1270-3240 / 2048-2586
+  max |relative perturbation|    : vp 20.0 % / vs 20.0 % / rho 4.9 %
+  time                           : dt = 1.600 ms, lt = 2501, record 4.00 s, dt / dt_CFL = 0.765
+  wavelet                        : Ricker f0 = 10.0 Hz, delay 75 samples (120 ms), f_max (2.5 f0) = 25.0 Hz, source scale 7.5973e+02
+  sources                        : 10 explosive (txx + tzz) at z = 0, x = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5] km
+  receivers                      : 501 (ux, uz) at z = 0, x = 0 - 10.00 km every 20 m
+  FD stencil                     : SE-FD-12 (L1b), 2nd-order leapfrog, beta = 7.7404, k_max = 0.623 pi; S-wave points per wavelength at f_max: 2.55, P: 3.82
+  PML                            : C-PML 60 cells, R = 1e-5, N = 2, alpha_max = pi f0
+  noise                          : band-limited Gaussian (source spectrum), seed 2026, SNR = 15.0 dB, noise level ||n||/||d_obs|| = 0.1751
+  gradient taper                 : rows 0-12 zero, cosine ramp rows 13-15; no preconditioner
+  gradient sampling              : every 2 steps (3.2 ms, Nyquist of 156.2 Hz)
+  inversion variables            : r = (dvp/vp0, dvs/vs0, drho/rho0), first-order map to (dlambda, dmu, drho)
+  starting model                 : first linearized iteration (steepest descent from 0, exact step), the same for all orders
+  cache (data, r_init)           : ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60
+  orders of this job             : [6]
+  direct-wave mask D             : ON: v_mute 2001 m/s, zero up to t_d + 0.120 s, taper 0.100 s; on d_clean (then 15 dB noise), d_pred, residual
+  step-length method of this job : wolfe: weak Wolfe line search (c1 0.0001, c2 0.9, at most 10 trials, bisection / doubling), initial step = previous accepted step (iteration 1: Pica secant estimate)
+  optimizer (every order)        : L-BFGS, memory 40, eps 1e-10, direction scaled to max|p| = max|r|; initial Hessian: identity (no preconditioner); safeguard: memory cleared and one retry along -g / H0, then stop; no uphill step accepted
+  stop                           : ||r|| <= ||n|| (data SNR 15 dB) or 160 iterations
+  saved per order                : history.json (every iteration), models_snapshots.npz (every 5), restart.npz (every iteration), figures (convergence, step length, model error, middle shot every 5; models every 10)
+--------------------
+
+=== 10_lsm_BP_born_order  2026-11-25 00:56:55  args=['2', 'noise=wavelet']  step=wolfe ===
+run folder wavelet: model tag _snr15dB_pert20_bot5_sig8_pml60_dmask (background sigma 8 cells, max perturbation 0.2, bottom layer 5 cells up, SNR 15 dB (wavelet noise), C-PML 60, record 4 s, direct-wave mask on), nyquist_ns 2, H0 identity
+BP model 171x501 dx=20.0 (751 -> 501 columns, 10 rows padded, bottom layer up 5 cells); background Gaussian sigma 8.0 (vp, vs), 8.0 (rho); perturbation scale 0.4514 -> max |r| vp 0.200 vs 0.200 rho 0.049; vp 1905-4860 m/s
+Ricker 10.0 Hz dt=1.60 ms (0.8 CFL, vmax 4860) lt=2501 (4.0 s); 10 shots sx=[25, 75, 125, 175, 225, 275, 325, 375, 425, 475] z=0; 501 receivers z=0 (ux,uz); noise 15.0 dB wavelet; PML 60; nyquist_ns=11; taper zero 13 + ramp 3 rows
+cache: ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60
+
+=== 10_lsm_BP_born_order  2026-11-25 00:56:57  args=['1', 'noise=wavelet']  step=wolfe ===
+run folder wavelet: model tag _snr15dB_pert20_bot5_sig8_pml60_dmask (background sigma 8 cells, max perturbation 0.2, bottom layer 5 cells up, SNR 15 dB (wavelet noise), C-PML 60, record 4 s, direct-wave mask on), nyquist_ns 2, H0 identity
+observed data read from ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60/observed_data.npz
+||d_clean||=1.4189e+02  ||noise||=2.5232e+01  SNR=15.00 dB  noise level ||n||/||d_obs||=0.1751
+direct-wave mask D (Elastic-3D data_mask): v_surf 2001 m/s, t0 120.0 ms, zero up to t_d + 120 ms, cosine taper 100 ms; on d_clean (before the noise), d_pred and the residual
+  kept energy ||D d_clean||/||d_clean|| ux 0.4158  uz 0.6789
+  noise added AFTER the cut (same seed-2026 noise x 0.5234, not muted): ||D d_clean||=7.4266e+01  ||n||=1.3207e+01  SNR=15.00 dB  noise level ||n||/||d_obs||=0.1751
+nyquist_ns override: 11 -> 2 (gradient wavefields stored every 2 steps); r_init from the cache (same start as the default runs)
+r_init read from ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60/r_init_dmask.npz (alpha0=4.4078e-04, errors vp/vs/rho=[0.9953, 0.9994, 0.9977])
+---- parameters ----
+  model grid nz x nx             : 171 x 501, dx = dz = 20.0 m, 3.42 km x 10.02 km
+  padded grid (C-PML)            : [291, 621], PML 60 cells each side
+  background vp0 / vs0 / rho0    : 1910-4746 m/s / 1273-3164 m/s / 2049-2569 kg/m3
+  true vp / vs / rho             : 1905-4860 / 1270-3240 / 2048-2586
+  max |relative perturbation|    : vp 20.0 % / vs 20.0 % / rho 4.9 %
+  time                           : dt = 1.600 ms, lt = 2501, record 4.00 s, dt / dt_CFL = 0.765
+  wavelet                        : Ricker f0 = 10.0 Hz, delay 75 samples (120 ms), f_max (2.5 f0) = 25.0 Hz, source scale 7.5973e+02
+  sources                        : 10 explosive (txx + tzz) at z = 0, x = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5] km
+  receivers                      : 501 (ux, uz) at z = 0, x = 0 - 10.00 km every 20 m
+  FD stencil                     : SE-FD-12 (L1b), 2nd-order leapfrog, beta = 7.7404, k_max = 0.623 pi; S-wave points per wavelength at f_max: 2.55, P: 3.82
+  PML                            : C-PML 60 cells, R = 1e-5, N = 2, alpha_max = pi f0
+  noise                          : band-limited Gaussian (source spectrum), seed 2026, SNR = 15.0 dB, noise level ||n||/||d_obs|| = 0.1751
+  gradient taper                 : rows 0-12 zero, cosine ramp rows 13-15; no preconditioner
+  gradient sampling              : every 2 steps (3.2 ms, Nyquist of 156.2 Hz)
+  inversion variables            : r = (dvp/vp0, dvs/vs0, drho/rho0), first-order map to (dlambda, dmu, drho)
+  starting model                 : first linearized iteration (steepest descent from 0, exact step), the same for all orders
+  cache (data, r_init)           : ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60
+  orders of this job             : [2]
+  direct-wave mask D             : ON: v_mute 2001 m/s, zero up to t_d + 0.120 s, taper 0.100 s; on d_clean (then 15 dB noise), d_pred, residual
+  step-length method of this job : wolfe: weak Wolfe line search (c1 0.0001, c2 0.9, at most 10 trials, bisection / doubling), initial step = previous accepted step (iteration 1: Pica secant estimate)
+  optimizer (every order)        : L-BFGS, memory 40, eps 1e-10, direction scaled to max|p| = max|r|; initial Hessian: identity (no preconditioner); safeguard: memory cleared and one retry along -g / H0, then stop; no uphill step accepted
+  stop                           : ||r|| <= ||n|| (data SNR 15 dB) or 160 iterations
+  saved per order                : history.json (every iteration), models_snapshots.npz (every 5), restart.npz (every iteration), figures (convergence, step length, model error, middle shot every 5; models every 10)
+--------------------
+BP model 171x501 dx=20.0 (751 -> 501 columns, 10 rows padded, bottom layer up 5 cells); background Gaussian sigma 8.0 (vp, vs), 8.0 (rho); perturbation scale 0.4514 -> max |r| vp 0.200 vs 0.200 rho 0.049; vp 1905-4860 m/s
+Ricker 10.0 Hz dt=1.60 ms (0.8 CFL, vmax 4860) lt=2501 (4.0 s); 10 shots sx=[25, 75, 125, 175, 225, 275, 325, 375, 425, 475] z=0; 501 receivers z=0 (ux,uz); noise 15.0 dB wavelet; PML 60; nyquist_ns=11; taper zero 13 + ramp 3 rows
+cache: ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60
+observed data read from ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60/observed_data.npz
+||d_clean||=1.4189e+02  ||noise||=2.5232e+01  SNR=15.00 dB  noise level ||n||/||d_obs||=0.1751
+direct-wave mask D (Elastic-3D data_mask): v_surf 2001 m/s, t0 120.0 ms, zero up to t_d + 120 ms, cosine taper 100 ms; on d_clean (before the noise), d_pred and the residual
+  kept energy ||D d_clean||/||d_clean|| ux 0.4158  uz 0.6789
+  noise added AFTER the cut (same seed-2026 noise x 0.5234, not muted): ||D d_clean||=7.4266e+01  ||n||=1.3207e+01  SNR=15.00 dB  noise level ||n||/||d_obs||=0.1751
+nyquist_ns override: 11 -> 2 (gradient wavefields stored every 2 steps); r_init from the cache (same start as the default runs)
+r_init read from ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60/r_init_dmask.npz (alpha0=4.4078e-04, errors vp/vs/rho=[0.9953, 0.9994, 0.9977])
+---- parameters ----
+  model grid nz x nx             : 171 x 501, dx = dz = 20.0 m, 3.42 km x 10.02 km
+  padded grid (C-PML)            : [291, 621], PML 60 cells each side
+  background vp0 / vs0 / rho0    : 1910-4746 m/s / 1273-3164 m/s / 2049-2569 kg/m3
+  true vp / vs / rho             : 1905-4860 / 1270-3240 / 2048-2586
+  max |relative perturbation|    : vp 20.0 % / vs 20.0 % / rho 4.9 %
+  time                           : dt = 1.600 ms, lt = 2501, record 4.00 s, dt / dt_CFL = 0.765
+  wavelet                        : Ricker f0 = 10.0 Hz, delay 75 samples (120 ms), f_max (2.5 f0) = 25.0 Hz, source scale 7.5973e+02
+  sources                        : 10 explosive (txx + tzz) at z = 0, x = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5] km
+  receivers                      : 501 (ux, uz) at z = 0, x = 0 - 10.00 km every 20 m
+  FD stencil                     : SE-FD-12 (L1b), 2nd-order leapfrog, beta = 7.7404, k_max = 0.623 pi; S-wave points per wavelength at f_max: 2.55, P: 3.82
+  PML                            : C-PML 60 cells, R = 1e-5, N = 2, alpha_max = pi f0
+  noise                          : band-limited Gaussian (source spectrum), seed 2026, SNR = 15.0 dB, noise level ||n||/||d_obs|| = 0.1751
+  gradient taper                 : rows 0-12 zero, cosine ramp rows 13-15; no preconditioner
+  gradient sampling              : every 2 steps (3.2 ms, Nyquist of 156.2 Hz)
+  inversion variables            : r = (dvp/vp0, dvs/vs0, drho/rho0), first-order map to (dlambda, dmu, drho)
+  starting model                 : first linearized iteration (steepest descent from 0, exact step), the same for all orders
+  cache (data, r_init)           : ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60
+  orders of this job             : [1]
+  direct-wave mask D             : ON: v_mute 2001 m/s, zero up to t_d + 0.120 s, taper 0.100 s; on d_clean (then 15 dB noise), d_pred, residual
+  step-length method of this job : wolfe: weak Wolfe line search (c1 0.0001, c2 0.9, at most 10 trials, bisection / doubling), initial step = previous accepted step (iteration 1: Pica secant estimate)
+  optimizer (every order)        : L-BFGS, memory 40, eps 1e-10, direction scaled to max|p| = max|r|; initial Hessian: identity (no preconditioner); safeguard: memory cleared and one retry along -g / H0, then stop; no uphill step accepted
+  stop                           : ||r|| <= ||n|| (data SNR 15 dB) or 160 iterations
+  saved per order                : history.json (every iteration), models_snapshots.npz (every 5), restart.npz (every iteration), figures (convergence, step length, model error, middle shot every 5; models every 10)
+--------------------
+
+=== 10_lsm_BP_born_order  2026-11-25 01:19:00  args=['3', 'noise=wavelet']  step=wolfe ===
+run folder wavelet: model tag _snr15dB_pert20_bot5_sig8_pml60_dmask (background sigma 8 cells, max perturbation 0.2, bottom layer 5 cells up, SNR 15 dB (wavelet noise), C-PML 60, record 4 s, direct-wave mask on), nyquist_ns 2, H0 identity
+BP model 171x501 dx=20.0 (751 -> 501 columns, 10 rows padded, bottom layer up 5 cells); background Gaussian sigma 8.0 (vp, vs), 8.0 (rho); perturbation scale 0.4514 -> max |r| vp 0.200 vs 0.200 rho 0.049; vp 1905-4860 m/s
+Ricker 10.0 Hz dt=1.60 ms (0.8 CFL, vmax 4860) lt=2501 (4.0 s); 10 shots sx=[25, 75, 125, 175, 225, 275, 325, 375, 425, 475] z=0; 501 receivers z=0 (ux,uz); noise 15.0 dB wavelet; PML 60; nyquist_ns=11; taper zero 13 + ramp 3 rows
+cache: ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60
+observed data read from ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60/observed_data.npz
+||d_clean||=1.4189e+02  ||noise||=2.5232e+01  SNR=15.00 dB  noise level ||n||/||d_obs||=0.1751
+direct-wave mask D (Elastic-3D data_mask): v_surf 2001 m/s, t0 120.0 ms, zero up to t_d + 120 ms, cosine taper 100 ms; on d_clean (before the noise), d_pred and the residual
+  kept energy ||D d_clean||/||d_clean|| ux 0.4158  uz 0.6789
+  noise added AFTER the cut (same seed-2026 noise x 0.5234, not muted): ||D d_clean||=7.4266e+01  ||n||=1.3207e+01  SNR=15.00 dB  noise level ||n||/||d_obs||=0.1751
+nyquist_ns override: 11 -> 2 (gradient wavefields stored every 2 steps); r_init from the cache (same start as the default runs)
+r_init read from ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60/r_init_dmask.npz (alpha0=4.4078e-04, errors vp/vs/rho=[0.9953, 0.9994, 0.9977])
+---- parameters ----
+  model grid nz x nx             : 171 x 501, dx = dz = 20.0 m, 3.42 km x 10.02 km
+  padded grid (C-PML)            : [291, 621], PML 60 cells each side
+  background vp0 / vs0 / rho0    : 1910-4746 m/s / 1273-3164 m/s / 2049-2569 kg/m3
+  true vp / vs / rho             : 1905-4860 / 1270-3240 / 2048-2586
+  max |relative perturbation|    : vp 20.0 % / vs 20.0 % / rho 4.9 %
+  time                           : dt = 1.600 ms, lt = 2501, record 4.00 s, dt / dt_CFL = 0.765
+  wavelet                        : Ricker f0 = 10.0 Hz, delay 75 samples (120 ms), f_max (2.5 f0) = 25.0 Hz, source scale 7.5973e+02
+  sources                        : 10 explosive (txx + tzz) at z = 0, x = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5] km
+  receivers                      : 501 (ux, uz) at z = 0, x = 0 - 10.00 km every 20 m
+  FD stencil                     : SE-FD-12 (L1b), 2nd-order leapfrog, beta = 7.7404, k_max = 0.623 pi; S-wave points per wavelength at f_max: 2.55, P: 3.82
+  PML                            : C-PML 60 cells, R = 1e-5, N = 2, alpha_max = pi f0
+  noise                          : band-limited Gaussian (source spectrum), seed 2026, SNR = 15.0 dB, noise level ||n||/||d_obs|| = 0.1751
+  gradient taper                 : rows 0-12 zero, cosine ramp rows 13-15; no preconditioner
+  gradient sampling              : every 2 steps (3.2 ms, Nyquist of 156.2 Hz)
+  inversion variables            : r = (dvp/vp0, dvs/vs0, drho/rho0), first-order map to (dlambda, dmu, drho)
+  starting model                 : first linearized iteration (steepest descent from 0, exact step), the same for all orders
+  cache (data, r_init)           : ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60
+  orders of this job             : [3]
+  direct-wave mask D             : ON: v_mute 2001 m/s, zero up to t_d + 0.120 s, taper 0.100 s; on d_clean (then 15 dB noise), d_pred, residual
+  step-length method of this job : wolfe: weak Wolfe line search (c1 0.0001, c2 0.9, at most 10 trials, bisection / doubling), initial step = previous accepted step (iteration 1: Pica secant estimate)
+  optimizer (every order)        : L-BFGS, memory 40, eps 1e-10, direction scaled to max|p| = max|r|; initial Hessian: identity (no preconditioner); safeguard: memory cleared and one retry along -g / H0, then stop; no uphill step accepted
+  stop                           : ||r|| <= ||n|| (data SNR 15 dB) or 160 iterations
+  saved per order                : history.json (every iteration), models_snapshots.npz (every 5), restart.npz (every iteration), figures (convergence, step length, model error, middle shot every 5; models every 10)
+--------------------
+
+=== 10_lsm_BP_born_order  2026-11-25 02:02:58  args=['4', 'noise=wavelet']  step=wolfe ===
+run folder wavelet: model tag _snr15dB_pert20_bot5_sig8_pml60_dmask (background sigma 8 cells, max perturbation 0.2, bottom layer 5 cells up, SNR 15 dB (wavelet noise), C-PML 60, record 4 s, direct-wave mask on), nyquist_ns 2, H0 identity
+BP model 171x501 dx=20.0 (751 -> 501 columns, 10 rows padded, bottom layer up 5 cells); background Gaussian sigma 8.0 (vp, vs), 8.0 (rho); perturbation scale 0.4514 -> max |r| vp 0.200 vs 0.200 rho 0.049; vp 1905-4860 m/s
+Ricker 10.0 Hz dt=1.60 ms (0.8 CFL, vmax 4860) lt=2501 (4.0 s); 10 shots sx=[25, 75, 125, 175, 225, 275, 325, 375, 425, 475] z=0; 501 receivers z=0 (ux,uz); noise 15.0 dB wavelet; PML 60; nyquist_ns=11; taper zero 13 + ramp 3 rows
+cache: ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60
+observed data read from ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60/observed_data.npz
+||d_clean||=1.4189e+02  ||noise||=2.5232e+01  SNR=15.00 dB  noise level ||n||/||d_obs||=0.1751
+direct-wave mask D (Elastic-3D data_mask): v_surf 2001 m/s, t0 120.0 ms, zero up to t_d + 120 ms, cosine taper 100 ms; on d_clean (before the noise), d_pred and the residual
+  kept energy ||D d_clean||/||d_clean|| ux 0.4158  uz 0.6789
+  noise added AFTER the cut (same seed-2026 noise x 0.5234, not muted): ||D d_clean||=7.4266e+01  ||n||=1.3207e+01  SNR=15.00 dB  noise level ||n||/||d_obs||=0.1751
+nyquist_ns override: 11 -> 2 (gradient wavefields stored every 2 steps); r_init from the cache (same start as the default runs)
+r_init read from ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60/r_init_dmask.npz (alpha0=4.4078e-04, errors vp/vs/rho=[0.9953, 0.9994, 0.9977])
+---- parameters ----
+  model grid nz x nx             : 171 x 501, dx = dz = 20.0 m, 3.42 km x 10.02 km
+  padded grid (C-PML)            : [291, 621], PML 60 cells each side
+  background vp0 / vs0 / rho0    : 1910-4746 m/s / 1273-3164 m/s / 2049-2569 kg/m3
+  true vp / vs / rho             : 1905-4860 / 1270-3240 / 2048-2586
+  max |relative perturbation|    : vp 20.0 % / vs 20.0 % / rho 4.9 %
+  time                           : dt = 1.600 ms, lt = 2501, record 4.00 s, dt / dt_CFL = 0.765
+  wavelet                        : Ricker f0 = 10.0 Hz, delay 75 samples (120 ms), f_max (2.5 f0) = 25.0 Hz, source scale 7.5973e+02
+  sources                        : 10 explosive (txx + tzz) at z = 0, x = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5] km
+  receivers                      : 501 (ux, uz) at z = 0, x = 0 - 10.00 km every 20 m
+  FD stencil                     : SE-FD-12 (L1b), 2nd-order leapfrog, beta = 7.7404, k_max = 0.623 pi; S-wave points per wavelength at f_max: 2.55, P: 3.82
+  PML                            : C-PML 60 cells, R = 1e-5, N = 2, alpha_max = pi f0
+  noise                          : band-limited Gaussian (source spectrum), seed 2026, SNR = 15.0 dB, noise level ||n||/||d_obs|| = 0.1751
+  gradient taper                 : rows 0-12 zero, cosine ramp rows 13-15; no preconditioner
+  gradient sampling              : every 2 steps (3.2 ms, Nyquist of 156.2 Hz)
+  inversion variables            : r = (dvp/vp0, dvs/vs0, drho/rho0), first-order map to (dlambda, dmu, drho)
+  starting model                 : first linearized iteration (steepest descent from 0, exact step), the same for all orders
+  cache (data, r_init)           : ./t_lsm/01-mod-BP-model/10_BP_model_data_snr15dB_pert20_bot5_sig8_pml60
+  orders of this job             : [4]
+  direct-wave mask D             : ON: v_mute 2001 m/s, zero up to t_d + 0.120 s, taper 0.100 s; on d_clean (then 15 dB noise), d_pred, residual
+  step-length method of this job : wolfe: weak Wolfe line search (c1 0.0001, c2 0.9, at most 10 trials, bisection / doubling), initial step = previous accepted step (iteration 1: Pica secant estimate)
+  optimizer (every order)        : L-BFGS, memory 40, eps 1e-10, direction scaled to max|p| = max|r|; initial Hessian: identity (no preconditioner); safeguard: memory cleared and one retry along -g / H0, then stop; no uphill step accepted
+  stop                           : ||r|| <= ||n|| (data SNR 15 dB) or 160 iterations
+  saved per order                : history.json (every iteration), models_snapshots.npz (every 5), restart.npz (every iteration), figures (convergence, step length, model error, middle shot every 5; models every 10)
+--------------------
+wolfe order 1: max_iter, it 160, ||r||/||d|| 0.37675, err vp/vs/rho 1.6010/1.3570/4.1230, ncc vp/vs/rho 0.2070/0.2202/0.1271, 8338.9 s
+step  order  stop  it  ||r||/||d||  err_vp  err_vs  err_rho  ncc_vp  ncc_vs  ncc_rho  time(s)
+wolfe  1  max_iter  160  0.37675  1.6010  1.3570  4.1230  0.2070  0.2202  0.1271  8313
+wolfe  2    111  0.29684  0.8987  0.8500  1.7203  0.4680  0.5273  0.2732  8342
+wolfe  3    72  0.28064  0.8395  0.8404  1.2756  0.5551  0.5550  0.3892  6962
+wolfe  4    34  0.33061  0.8884  0.9122  1.1677  0.4822  0.4163  0.3535  4351
+wolfe  5    65  0.29395  0.8599  0.8752  1.2608  0.5259  0.4896  0.3847  11260
+wolfe  6    53  0.32427  0.8891  0.9087  1.1635  0.4778  0.4245  0.3527  11153
+Total time: 8358.6 s
+wolfe order 2: max_iter, it 160, ||r||/||d|| 0.28560, err vp/vs/rho 0.9122/0.8604/2.1288, ncc vp/vs/rho 0.4722/0.5212/0.2189, 11805.7 s
+step  order  stop  it  ||r||/||d||  err_vp  err_vs  err_rho  ncc_vp  ncc_vs  ncc_rho  time(s)
+wolfe  1  max_iter  160  0.37675  1.6010  1.3570  4.1230  0.2070  0.2202  0.1271  8313
+wolfe  2  max_iter  160  0.28560  0.9122  0.8604  2.1288  0.4722  0.5212  0.2189  11787
+wolfe  3    109  0.26611  0.8165  0.8120  1.3465  0.5844  0.5960  0.3931  10468
+wolfe  4    63  0.28443  0.8456  0.8621  1.2718  0.5511  0.5134  0.3999  7735
+wolfe  5    87  0.27440  0.8402  0.8525  1.2884  0.5553  0.5287  0.4046  14697
+wolfe  6    72  0.30432  0.8721  0.8870  1.2204  0.5063  0.4687  0.3711  14559
+Total time: 11812.9 s
+wolfe order 3: max_iter, it 160, ||r||/||d|| 0.25725, err vp/vs/rho 0.7993/0.7896/1.4531, ncc vp/vs/rho 0.6039/0.6219/0.3833, 15094.0 s
+step  order  stop  it  ||r||/||d||  err_vp  err_vs  err_rho  ncc_vp  ncc_vs  ncc_rho  time(s)
+wolfe  1  max_iter  160  0.37675  1.6010  1.3570  4.1230  0.2070  0.2202  0.1271  8313
+wolfe  2  max_iter  160  0.28560  0.9122  0.8604  2.1288  0.4722  0.5212  0.2189  11787
+wolfe  3  max_iter  160  0.25725  0.7993  0.7896  1.4531  0.6039  0.6219  0.3833  15074
+wolfe  4    103  0.26063  0.8160  0.8265  1.3325  0.5890  0.5701  0.4234  12377
+wolfe  5    116  0.26078  0.8225  0.8327  1.3290  0.5783  0.5592  0.4194  19392
+wolfe  6    97  0.28471  0.8557  0.8659  1.2606  0.5312  0.5066  0.3883  19271
+Total time: 15104.2 s
+wolfe order 4: max_iter, it 160, ||r||/||d|| 0.24649, err vp/vs/rho 0.7961/0.7962/1.4001, ncc vp/vs/rho 0.6117/0.6131/0.4296, 19093.5 s
+step  order  stop  it  ||r||/||d||  err_vp  err_vs  err_rho  ncc_vp  ncc_vs  ncc_rho  time(s)
+wolfe  1  max_iter  160  0.37675  1.6010  1.3570  4.1230  0.2070  0.2202  0.1271  8313
+wolfe  2  max_iter  160  0.28560  0.9122  0.8604  2.1288  0.4722  0.5212  0.2189  11787
+wolfe  3  max_iter  160  0.25725  0.7993  0.7896  1.4531  0.6039  0.6219  0.3833  15074
+wolfe  4  max_iter  160  0.24649  0.7961  0.7962  1.4001  0.6117  0.6131  0.4296  19069
+wolfe  5    155  0.25039  0.8087  0.8152  1.3622  0.5960  0.5852  0.4281  25966
+wolfe  6    129  0.27078  0.8395  0.8468  1.2902  0.5539  0.5377  0.4039  25871
+Total time: 19110.3 s
+wolfe order 5: max_iter, it 160, ||r||/||d|| 0.24956, err vp/vs/rho 0.8074/0.8134/1.3671, ncc vp/vs/rho 0.5976/0.5877/0.4287, 26776.0 s
+step  order  stop  it  ||r||/||d||  err_vp  err_vs  err_rho  ncc_vp  ncc_vs  ncc_rho  time(s)
+wolfe  1  max_iter  160  0.37675  1.6010  1.3570  4.1230  0.2070  0.2202  0.1271  8313
+wolfe  2  max_iter  160  0.28560  0.9122  0.8604  2.1288  0.4722  0.5212  0.2189  11787
+wolfe  3  max_iter  160  0.25725  0.7993  0.7896  1.4531  0.6039  0.6219  0.3833  15074
+wolfe  4  max_iter  160  0.24649  0.7961  0.7962  1.4001  0.6117  0.6131  0.4296  19069
+wolfe  5  max_iter  160  0.24956  0.8074  0.8134  1.3671  0.5976  0.5877  0.4287  26750
+wolfe  6    133  0.26946  0.8374  0.8444  1.2946  0.5566  0.5414  0.4057  26610
+Total time: 26894.2 s
+wolfe order 6: max_iter, it 160, ||r||/||d|| 0.26067, err vp/vs/rho 0.8268/0.8324/1.3160, ncc vp/vs/rho 0.5709/0.5596/0.4146, 31473.6 s
+step  order  stop  it  ||r||/||d||  err_vp  err_vs  err_rho  ncc_vp  ncc_vs  ncc_rho  time(s)
+wolfe  1  max_iter  160  0.37675  1.6010  1.3570  4.1230  0.2070  0.2202  0.1271  8313
+wolfe  2  max_iter  160  0.28560  0.9122  0.8604  2.1288  0.4722  0.5212  0.2189  11787
+wolfe  3  max_iter  160  0.25725  0.7993  0.7896  1.4531  0.6039  0.6219  0.3833  15074
+wolfe  4  max_iter  160  0.24649  0.7961  0.7962  1.4001  0.6117  0.6131  0.4296  19069
+wolfe  5  max_iter  160  0.24956  0.8074  0.8134  1.3671  0.5976  0.5877  0.4287  26750
+wolfe  6  max_iter  160  0.26067  0.8268  0.8324  1.3160  0.5709  0.5596  0.4146  31454
+Total time: 31491.6 s

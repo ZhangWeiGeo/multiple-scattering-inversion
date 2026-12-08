@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+*.out
+# data caches made by the runs (observed data, starting model): large, made again on the first run
+t_lsm/01-mod-L-model/10_L_model_data*/
+t_lsm/01-mod-BP-model/10_BP_model_data*/
+# large run outputs: only the basic results are in the repository
+restart.npz
+models_snapshots.npz
+shot_mid_latest.npz
+shot_mid_it*.npz
+code*.zip
+solver_log*.txt
+inversion_solver_log.txt
+t_lsm/120-inv-L-born-order/20_shot_mid_it/
+t_lsm/**/step_wolfe/order*/*.png
+t_lsm/**/step_wolfe/order*/*.pdf
+t_lsm/**/compare/
+figures/17_paper_born_figs_120_130/
+figures/plot_basic_results/**/*.pdf
+figures/plot_basic_results/**/log.txt
+schematic/*.aux
+schematic/*.log
+schematic/*.synctex.gz
+
+# LaTeX editing tools of the manuscript (not part of the release)
+latex_tools/
+
+# no figures in the repository for now (made by the scripts)
+*.png
+*.pdf
+*.jpg
