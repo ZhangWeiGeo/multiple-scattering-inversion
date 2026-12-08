@@ -66,7 +66,7 @@ $`r_\rho=\delta\rho/\rho_0`$ of the 2-D isotropic elastic medium. The objective 
 and a weak Wolfe line search, without forming the Jacobian or the Hessian; the starting model is the first
 linearized iteration.
 
-**Implementation.** Velocity-stress staggered-grid finite differences (12th-order L1-optimized spatial operators,
+**Implementation.** Displacement-stress staggered-grid finite differences (12th-order L1-optimized spatial operators,
 second-order time stepping, C-PML), on the GPU with CuPy and CUDA kernels. The forward fields needed by the
 gradient are stored on the GPU.
 
